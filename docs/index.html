@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F24 watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Semi+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8eeed;--surface:#f6f9f8;--ink:#12272c;--muted:#5a6f73;--line:#c5d3d2;--accent:#1f6f78;--new:#d6402b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1b1f;--surface:#15272c;--ink:#e3eeed;--muted:#8fa6a9;--line:#27403f;--accent:#5fb6bf;--new:#ff7a5f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1{font:700 clamp(2rem,6vw,3.2rem)/1 "Barlow Semi Condensed",sans-serif;margin:0}
+.sub{color:var(--muted);margin:8px 0 24px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+input,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+input{flex:1 1 200px}
+input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+li{display:grid;grid-template-columns:7.5rem 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+li.stale{opacity:.55}
+.price{font:700 1.4rem/1.2 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.price.none{color:var(--muted);font-weight:500;font-size:1rem}
+a.t{color:var(--ink);font-weight:500;text-decoration-color:var(--accent);text-underline-offset:3px}
+a.t:hover{color:var(--accent)}
+.meta{grid-column:2;color:var(--muted);font-size:.9rem}
+.badge{background:var(--new);color:#fff;font:700 .75rem "Barlow Semi Condensed",sans-serif;padding:1px 7px;border-radius:3px;margin-left:8px;vertical-align:1px}
+.empty{padding:40px 0;color:var(--muted)}
+@media(max-width:520px){li{grid-template-columns:1fr}.meta{grid-column:1}}
+</style>
+</head>
+<body>
+<main>
+  <h1>F24 watch</h1>
+  <p class="sub" id="sub">Loading…</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Filter by title or site" aria-label="Filter listings">
+    <select id="src" aria-label="Source"><option value="">All sources</option></select>
+    <select id="sort" aria-label="Sort">
+      <option value="new">Newest first</option>
+      <option value="asc">Price, low to high</option>
+      <option value="desc">Price, high to low</option>
+    </select>
+  </div>
+  <ul id="list"></ul>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let data = {items: [], updated: null};
+const DAY = 864e5;
+const num = p => { const d = (p || "").replace(/[^\d.,]/g, "").replace(/[.,](?=\d{3}\b)/g, "").replace(",", "."); return parseFloat(d) || null; };
+const ago = iso => {
+  const h = (Date.now() - new Date(iso)) / 36e5;
+  return h < 1 ? "just now" : h < 24 ? Math.round(h) + " h ago" : Math.round(h / 24) + " d ago";
+};
+function render() {
+  const q = $("q").value.toLowerCase(), s = $("src").value, mode = $("sort").value;
+  let items = data.items.filter(i => (!s || i.source === s) && (i.title + " " + i.source).toLowerCase().includes(q));
+  if (mode !== "new") {
+    const dir = mode === "asc" ? 1 : -1;
+    items.sort((a, b) => {
+      const x = num(a.price), y = num(b.price);
+      if (x === null) return 1; if (y === null) return -1;
+      return (x - y) * dir;
+    });
+  }
+  const ul = $("list"); ul.textContent = "";
+  if (!items.length) {
+    const li = document.createElement("li"); li.className = "empty";
+    li.textContent = data.items.length ? "No listings match this filter." : "No listings yet. The first crawl will fill this page.";
+    ul.append(li); return;
+  }
+  const updated = new Date(data.updated);
+  for (const i of items) {
+    const li = document.createElement("li");
+    if (updated - new Date(i.last_seen) > 2 * DAY) li.className = "stale";
+    const p = document.createElement("div");
+    p.className = "price" + (i.price ? "" : " none"); p.textContent = i.price || "no price";
+    const t = document.createElement("div");
+    const a = document.createElement("a");
+    a.className = "t"; a.href = i.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = i.title;
+    t.append(a);
+    if (Date.now() - new Date(i.first_seen) < 3 * DAY) {
+      const b = document.createElement("span"); b.className = "badge"; b.textContent = "New"; t.append(b);
+    }
+    const m = document.createElement("div");
+    m.className = "meta"; m.textContent = i.source + ", found " + ago(i.first_seen);
+    li.append(p, t, m); ul.append(li);
+  }
+}
+fetch("results.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+  data = d;
+  const sources = [...new Set(d.items.map(i => i.source))].sort();
+  for (const s of sources) { const o = document.createElement("option"); o.value = o.textContent = s; $("src").append(o); }
+  $("sub").textContent = d.updated
+    ? d.items.length + " listings tracked, last crawl " + ago(d.updated) + "."
+    : "Waiting for the first crawl.";
+  render();
+}).catch(() => { $("sub").textContent = "Could not load results.json."; });
+["q", "src", "sort"].forEach(id => $(id).addEventListener("input", render));
+</script>
+</body>
+</html>

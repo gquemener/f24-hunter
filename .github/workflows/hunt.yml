@@ -1,0 +1,23 @@
+name: Hunt for F24s
+on:
+  schedule:
+    - cron: "0 */4 * * *"   # every 4 hours
+  workflow_dispatch: {}      # lets you run it from the Actions tab
+permissions:
+  contents: write
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests beautifulsoup4
+      - run: python f24_hunter.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      - run: |
+          git config user.name "f24-bot"
+          git config user.email "f24-bot@users.noreply.github.com"
+          git add docs/results.json
+          git diff --cached --quiet || git commit -m "Update results" && git push
