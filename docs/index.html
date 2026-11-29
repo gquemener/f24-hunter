@@ -27,6 +27,7 @@ a.t{color:var(--ink);font-weight:500;text-decoration-color:var(--accent);text-un
 a.t:hover{color:var(--accent)}
 .meta{grid-column:2;color:var(--muted);font-size:.9rem}
 .badge{background:var(--new);color:#fff;font:700 .75rem "Barlow Semi Condensed",sans-serif;padding:1px 7px;border-radius:3px;margin-left:8px;vertical-align:1px}
+.mk{border:1.5px solid var(--accent);color:var(--accent);font:700 .75rem "Barlow Semi Condensed",sans-serif;padding:0 6px;border-radius:3px;margin-left:8px;vertical-align:1px}
 .empty{padding:40px 0;color:var(--muted)}
 @media(max-width:520px){li{grid-template-columns:1fr}.meta{grid-column:1}}
 </style>
@@ -38,6 +39,8 @@ a.t:hover{color:var(--accent)}
   <div class="bar">
     <input id="q" type="search" placeholder="Filter by title or site" aria-label="Filter listings">
     <select id="src" aria-label="Source"><option value="">All sources</option></select>
+    <select id="mk" aria-label="Version"><option value="">All versions</option><option value="MK1">MK1</option><option value="MK2">MK2</option><option value="?">Version unknown</option></select>
+    <select id="cty" aria-label="Country"><option value="">All countries</option><option value="?">Country unknown</option></select>
     <select id="sort" aria-label="Sort">
       <option value="new">Newest first</option>
       <option value="asc">Price, low to high</option>
@@ -56,8 +59,8 @@ const ago = iso => {
   return h < 1 ? "just now" : h < 24 ? Math.round(h) + " h ago" : Math.round(h / 24) + " d ago";
 };
 function render() {
-  const q = $("q").value.toLowerCase(), s = $("src").value, mode = $("sort").value;
-  let items = data.items.filter(i => (!s || i.source === s) && (i.title + " " + i.source).toLowerCase().includes(q));
+  const q = $("q").value.toLowerCase(), s = $("src").value, mode = $("sort").value, mk = $("mk").value, c = $("cty").value;
+  let items = data.items.filter(i => (!s || i.source === s) && (!mk || (mk === "?" ? !i.mk : i.mk === mk)) && (!c || (c === "?" ? !i.country : i.country === c)) && (i.title + " " + i.source).toLowerCase().includes(q));
   if (mode !== "new") {
     const dir = mode === "asc" ? 1 : -1;
     items.sort((a, b) => {
@@ -82,11 +85,12 @@ function render() {
     const a = document.createElement("a");
     a.className = "t"; a.href = i.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = i.title;
     t.append(a);
+    if (i.mk) { const k = document.createElement("span"); k.className = "mk"; k.textContent = i.mk; t.append(k); }
     if (Date.now() - new Date(i.first_seen) < 3 * DAY) {
       const b = document.createElement("span"); b.className = "badge"; b.textContent = "New"; t.append(b);
     }
     const m = document.createElement("div");
-    m.className = "meta"; m.textContent = i.source + ", found " + ago(i.first_seen);
+    m.className = "meta"; m.textContent = i.source + (i.country ? ", " + i.country + (i.country_basis === "domain" ? " (guessed from site)" : "") : "") + ", found " + ago(i.first_seen);
     li.append(p, t, m); ul.append(li);
   }
 }
@@ -94,12 +98,13 @@ fetch("results.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   data = d;
   const sources = [...new Set(d.items.map(i => i.source))].sort();
   for (const s of sources) { const o = document.createElement("option"); o.value = o.textContent = s; $("src").append(o); }
+  for (const k of [...new Set(d.items.map(i => i.country).filter(Boolean))].sort()) { const o = document.createElement("option"); o.value = o.textContent = k; $("cty").append(o); }
   $("sub").textContent = d.updated
     ? d.items.length + " listings tracked, last crawl " + ago(d.updated) + "."
     : "Waiting for the first crawl.";
   render();
 }).catch(() => { $("sub").textContent = "Could not load results.json."; });
-["q", "src", "sort"].forEach(id => $(id).addEventListener("input", render));
+["q", "src", "sort", "mk", "cty"].forEach(id => $(id).addEventListener("input", render));
 </script>
 </body>
 </html>
