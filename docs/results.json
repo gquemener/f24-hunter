@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T23:40:02+00:00",
+ "updated": "2026-12-06T14:57:24+00:00",
  "items": [
   {
    "url": "https://yachts.apolloduck.com/boat.phtml?id=782873",
@@ -38,7 +38,7 @@
    "source": "sailboatlistings.com",
    "price": "",
    "first_seen": "2026-12-04T14:10:25+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true,
    "country": "United States",
    "country_basis": "page"
@@ -60,7 +60,7 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -70,7 +70,7 @@
    "source": "rightboat.com",
    "price": "",
    "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true,
    "mk": "MK2",
    "country": "United States",
@@ -82,7 +82,7 @@
    "source": "sailboatlistings.com",
    "price": "",
    "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true,
    "country": "United States",
    "country_basis": "page"
@@ -93,7 +93,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -103,7 +103,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -113,7 +113,7 @@
    "source": "sailboatlistings.com",
    "price": "$29,950",
    "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true,
    "country": "United States",
    "country_basis": "page"
@@ -136,7 +136,7 @@
    "source": "sailboatlistings.com",
    "price": "$29,950",
    "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-03T19:12:25+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true,
    "country": "United States",
    "country_basis": "page"
@@ -147,7 +147,7 @@
    "source": "boat24.com",
    "price": "",
    "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   },
   {
@@ -156,7 +156,7 @@
    "source": "boat24.com",
    "price": "",
    "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   },
   {
@@ -165,7 +165,7 @@
    "source": "boat24.com",
    "price": "",
    "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "country": "Sweden",
    "country_basis": "text"
@@ -197,7 +197,7 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-12-02T14:45:51+00:00",
-   "last_seen": "2026-12-02T14:45:51+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "page_checked": true
   },
@@ -236,7 +236,7 @@
    "source": "yachts.apolloduck.com",
    "price": "£25,000",
    "first_seen": "2026-12-01T08:19:39+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "country": "United Kingdom",
    "country_basis": "text"
@@ -247,7 +247,7 @@
    "source": "180marine.com",
    "price": "$31,900.00",
    "first_seen": "2026-11-30T17:56:48+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -284,8 +284,9 @@
    "source": "apolloduck.com",
    "price": "£25,000",
    "first_seen": "2026-11-30T17:56:48+00:00",
-   "last_seen": "2026-12-04T14:10:25+00:00",
-   "mk": "MK1"
+   "last_seen": "2026-12-06T14:57:24+00:00",
+   "mk": "MK1",
+   "page_checked": true
   },
   {
    "url": "https://yachts.apolloduck.com/boat.phtml?id=797777",
@@ -304,7 +305,7 @@
    "source": "apolloduck.com",
    "price": "£25,000",
    "first_seen": "2026-11-30T17:56:48+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "page_checked": true
   },
@@ -314,7 +315,7 @@
    "source": "180marine.com",
    "price": "$ 23,000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -324,7 +325,7 @@
    "source": "listingsport.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   },
   {
@@ -333,7 +334,7 @@
    "source": "180marine.com",
    "price": "$ 29,900",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -343,7 +344,7 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -353,7 +354,7 @@
    "source": "windcraft.net",
    "price": "$34,500",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -363,7 +364,7 @@
    "source": "dailyboats.com",
    "price": "$23,501",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   },
   {
@@ -372,7 +373,7 @@
    "source": "boattrader.com",
    "price": "$21,900,",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "page_checked": true
   },
@@ -382,7 +383,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "country": "United States",
    "country_basis": "text"
@@ -393,7 +394,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true,
    "mk": "MK2"
   },
@@ -403,7 +404,7 @@
    "source": "boatsector.com",
    "price": "€ 25,500",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "page_checked": true,
    "country": "France",
@@ -415,7 +416,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -425,7 +426,7 @@
    "source": "boatsign.com",
    "price": "$ 28.000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "page_checked": true
   },
@@ -435,7 +436,7 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -445,7 +446,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -465,7 +466,7 @@
    "source": "boattrader.com",
    "price": "$29,000,",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true,
    "mk": "MK2"
   },
@@ -475,7 +476,7 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -485,7 +486,7 @@
    "source": "dailyboats.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -495,7 +496,7 @@
    "source": "sailboatlistings.com",
    "price": "$29,950",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true,
    "country": "United States",
@@ -507,7 +508,7 @@
    "source": "sailingtexas.com",
    "price": "$39,950,",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "country": "United Kingdom",
    "country_basis": "text"
   },
@@ -517,7 +518,7 @@
    "source": "sailboatlistings.com",
    "price": "$29,950",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   },
   {
@@ -526,7 +527,7 @@
    "source": "leboncoin.fr",
    "price": "2 33 500 €",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "country": "France",
    "country_basis": "domain",
@@ -538,7 +539,7 @@
    "source": "leboncoin.fr",
    "price": "30 000 €",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "country": "France",
    "country_basis": "domain",
    "page_checked": true
@@ -549,7 +550,7 @@
    "source": "leboncoin.fr",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "country": "France",
    "country_basis": "domain",
@@ -561,7 +562,7 @@
    "source": "leboncoin.fr",
    "price": "30 000 €",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "country": "France",
    "country_basis": "domain",
    "page_checked": true
@@ -572,7 +573,7 @@
    "source": "boat24.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -582,7 +583,7 @@
    "source": "boat24.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -592,7 +593,7 @@
    "source": "boat24.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   },
   {
@@ -601,7 +602,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   },
   {
@@ -610,7 +611,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   },
   {
@@ -619,7 +620,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   },
   {
@@ -628,7 +629,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -638,7 +639,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -648,7 +649,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "page_checked": true
   },
@@ -658,7 +659,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -668,7 +669,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   },
   {
@@ -677,7 +678,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -687,7 +688,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK2",
    "page_checked": true
   },
@@ -697,7 +698,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "page_checked": true
   },
@@ -716,7 +717,7 @@
    "source": "apolloduck.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "country": "United Kingdom",
    "country_basis": "text"
@@ -727,7 +728,7 @@
    "source": "m.apolloduck.com",
    "price": "$28,400",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "country": "United Kingdom",
    "country_basis": "text"
   },
@@ -737,7 +738,7 @@
    "source": "yachts.apolloduck.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "country": "United Kingdom",
    "country_basis": "text"
@@ -748,7 +749,7 @@
    "source": "yachts.apolloduck.com",
    "price": "1 1993 £",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "page_checked": true
   },
@@ -767,8 +768,9 @@
    "source": "yachts.apolloduck.com",
    "price": "£25,000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-03T19:12:25+00:00",
-   "mk": "MK1"
+   "last_seen": "2026-12-06T14:57:24+00:00",
+   "mk": "MK1",
+   "page_checked": true
   },
   {
    "url": "https://www.apolloduck.com/dealer.phtml?next=430&bid=335&fx=BIF&layout=1&view=1&sort=0&limit=10&f=0&cid=1&scid=567",
@@ -776,7 +778,7 @@
    "source": "apolloduck.com",
    "price": "£25,000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "page_checked": true
   },
@@ -786,7 +788,7 @@
    "source": "yachts.apolloduck.com",
    "price": "£25,000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "country": "United Kingdom",
    "country_basis": "text"
@@ -808,7 +810,7 @@
    "source": "yachts.apolloduck.com",
    "price": "£25,000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "country": "United Kingdom",
    "country_basis": "text"
@@ -819,7 +821,7 @@
    "source": "yachts.apolloduck.com",
    "price": "£25,000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "country": "United Kingdom",
    "country_basis": "text"
@@ -830,7 +832,7 @@
    "source": "apolloduck.com",
    "price": "£25,000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "country": "Ireland",
    "country_basis": "text"
@@ -841,7 +843,7 @@
    "source": "yachts.apolloduck.com",
    "price": "£25,000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "mk": "MK1",
    "country": "United Kingdom",
    "country_basis": "text"
@@ -874,7 +876,7 @@
    "source": "boatshop24.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
+   "last_seen": "2026-12-06T14:57:24+00:00",
    "page_checked": true
   }
  ]
