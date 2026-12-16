@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crawl the web and boat sites for Farrier/Corsair F24 trimarans; write docs/results.json."""
+"""Crawl the web and boat sites for Farrier/Corsair F24 and F27 trimarans; write docs/results.json."""
 import json, os, re, sys, time
 from datetime import datetime, timezone
 from urllib.parse import urlparse
@@ -12,28 +12,40 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KH
            "Accept-Language": "en,fr;q=0.8,de;q=0.6"}
 DELAY = 1.5
 
-MODEL = re.compile(r"\b(corsair|farrier)\s*(f[\s\-]?)?24\b|\bf[\s\-]?24\b", re.I)
+MODEL = re.compile(r"\b(?:corsair|farrier)\s*(?:marine\s*)?(?:f[\s\-]?)?(24|27)\b|\bf[\s\-]?(24|27)\b", re.I)
 CONTEXT = re.compile(r"corsair|farrier|trimaran|multihull|dragonfly", re.I)
-NOISE = re.compile(r"\b(f-?24[a-z]|fiat|ferrari|f-?24\s*(gb|ram|hz))\b", re.I)
+NOISE = re.compile(r"\b(f-?2[47][a-z]|fiat|ferrari|fokker|f-?2[47]\s*(gb|ram|hz))\b", re.I)
 PRICE = re.compile(r"(?:€|EUR|\$|£|USD|GBP)\s?[\d.,\s]{3,9}|[\d.,\s]{3,9}\s?(?:€|EUR|\$|£)")
-is_match = lambda t: bool(MODEL.search(t) and CONTEXT.search(t) and not NOISE.search(t))
+
+def model_of(text):
+    m = MODEL.search(text)
+    return "F" + (m.group(1) or m.group(2)) if m else ""
+
+def is_match(title, url, text):
+    # The model must be in the title or the URL: search snippets often quote a sidebar or a
+    # "similar boats" block, which made us list Hustler 30s and Westerlys as F24s.
+    head = f"{title} {url}"
+    return bool(MODEL.search(head) and CONTEXT.search(text) and not NOISE.search(head))
 
 # Brave Search API (get a key at https://brave.com/search/api/). One request per query.
-# 11 queries x 2 runs/day is about 660 requests/month.
+# 14 queries x 2 runs/day is about 840 requests/month.
 BRAVE_KEY = os.environ.get("BRAVE_API_KEY", "")
 QUERIES = [
     "Farrier Corsair F24 trimaran for sale",
     "Corsair F24 trimaran à vendre",
     "Corsair F24 Trimaran zu verkaufen",
+    "Farrier Corsair F27 trimaran for sale",
+    "Corsair F27 trimaran à vendre",
+    "Corsair F27 Trimaran zu verkaufen",
     # site: queries reach marketplaces that block our crawler, Leboncoin included
-    "corsair f24 trimaran site:leboncoin.fr",
-    "corsair f24 site:boat24.com",
-    "corsair f24 site:yachtworld.com",
-    "corsair f24 site:apolloduck.com",
-    "corsair f24 site:boatshop24.com",
-    "corsair f24 trimaran site:ebay.com",
-    "corsair f24 trimaran site:ebay.fr",
-    "corsair f24 trimaran site:ebay.co.uk",
+    "corsair (f24 OR f27) trimaran site:leboncoin.fr",
+    "corsair (f24 OR f27) site:boat24.com",
+    "corsair (f24 OR f27) site:yachtworld.com",
+    "corsair (f24 OR f27) site:apolloduck.com",
+    "corsair (f24 OR f27) site:boatshop24.com",
+    "corsair (f24 OR f27) trimaran site:ebay.com",
+    "corsair (f24 OR f27) trimaran site:ebay.fr",
+    "corsair (f24 OR f27) trimaran site:ebay.co.uk",
 ]
 
 # --- Version (MK1 / MK2) and country detection -----------------------------
@@ -79,7 +91,6 @@ ISO = {"FR": "France", "GB": "United Kingdom", "UK": "United Kingdom", "IE": "Ir
 TLD = {k.lower(): v for k, v in ISO.items() if k not in ("GB", "UK")} | {"uk": "United Kingdom"}
 LOC = re.compile(r"\b(?:item location|located in|standort|localisation|ubicazione|ubicación|locatie|country|pays|land|paese|lieu)\b\s*[:\-–]?\s*(.{0,80})"
                  r"|\blocation\s*:\s*(.{0,80})", re.I | re.S)
-MAX_FETCH = 8  # listing pages opened per run to look for a location
 
 def country_in(text):
     best = None
@@ -92,24 +103,67 @@ def country_in(text):
 def tld_country(url):
     return TLD.get(urlparse(url).netloc.rsplit(".", 1)[-1].lower(), "")
 
-def page_country(url):
-    """Best effort: many sites block this, in which case we return nothing."""
+# --- Link check -------------------------------------------------------------
+# Verdicts: "ok" (page loads and shows the boat), "sold", "dead" (gone, redirected away or no longer
+# about the boat) and "unverified" (the site blocks scripts: YachtWorld, Boat24, Leboncoin, Apollo Duck...).
+BLOCKED = re.compile(r"anubis_challenge|cf-chl|challenge-platform|just a moment\.\.\.|captcha-delivery|datadome|"
+                     r"px-captcha|are you a robot|access denied", re.I)
+SOLD_WORD = re.compile(r"\b(sold|vendu|verkauft|verkocht|venduto|vendido|s[åa]ld|solgt|myyty)\b", re.I)
+GONE_TEXT = re.compile(r"(this|the) (boat|yacht|vessel|listing|ad|advert|item) (has been|is|was) (sold|removed|deleted)|"
+                       r"no longer (available|for sale|listed|active)|\bsold out\b|"
+                       r"(?:\$|€|£|eur|usd|gbp)\s?[\d.,]{3,}\s*,?\s*-?\s*(sold|vendu|verkauft)\b|listing (has )?(ended|expired)|"
+                       r"(annonce|bateau) (n'est plus|plus) disponible|cette annonce (a été|est) (supprimée|désactivée|expirée)|"
+                       r"nicht mehr (verfügbar|verfuegbar|aktiv|online)|inserat .{0,30}(gelöscht|deaktiviert)", re.I)
+CHECK_EVERY = 86400  # seconds between re-checks of a listing that was fine
+MAX_CHECKS = 120     # page fetches per run, to keep the job short
+
+def _title(html):
+    m = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]*)"', html, re.I) \
+        or re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+    return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+
+def _text(html):
+    t = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
+
+def check(url, model):
+    """Return (verdict, reason, html). html is empty unless the page could be read."""
     try:
-        r = requests.get(url, headers=HEADERS, timeout=12)
-        if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
-            return ""
-    except requests.RequestException:
+        r = requests.get(url, headers=HEADERS, timeout=15)
+    except requests.RequestException as e:
+        return "unverified", e.__class__.__name__, ""
+    final = urlparse(r.url)
+    if "deleted=" in final.query or "deleted=" in urlparse(url).query:
+        return "dead", "site says the ad was deleted", ""
+    if r.status_code in (404, 410):
+        return "dead", f"HTTP {r.status_code}", ""
+    if r.history and final.path.strip("/") == "" and urlparse(url).path.strip("/"):
+        return "dead", "redirects to the home page", ""
+    if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
+        return "unverified", f"HTTP {r.status_code}", ""
+    html = r.text[:600000]
+    if BLOCKED.search(html[:20000]) and len(html) < 30000:
+        return "unverified", "bot challenge", ""
+    title, text = _title(html), _text(html)
+    if SOLD_WORD.search(title):
+        return "sold", "title says sold", html
+    if GONE_TEXT.search(text[:20000]):
+        return "sold", "page says sold or no longer available", html
+    found = {model_of(m.group(0)) for m in MODEL.finditer(f"{title} {text}")}
+    if model and model not in found:
+        return "dead", f"page no longer mentions the {model}", html
+    return "ok", "", html
+
+def page_country(html):
+    if not html:
         return ""
-    html = r.text[:400000]
     m = re.search(r'"addressCountry"\s*:\s*(?:\{[^}]*"name"\s*:\s*)?"([^"]{2,40})"', html)
     if m:
         v = m.group(1).strip()
         c = ISO.get(v.upper()) or country_in(v)
         if c:
             return c
-    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
-    text = re.sub(r"<[^>]+>", " ", text)
-    for m in LOC.finditer(text):
+    for m in LOC.finditer(_text(html)):
         c = country_in(m.group(1) or m.group(2) or "")
         if c:
             return c
@@ -128,7 +182,7 @@ def search(q):
             title = re.sub(r"<[^>]+>", "", res.get("title", ""))
             desc = re.sub(r"<[^>]+>", "", res.get("description", ""))
             url = res.get("url", "")
-            if is_match(f"{title} {desc} {url}"):
+            if is_match(title, url, f"{title} {desc} {url}"):
                 m = PRICE.search(desc)
                 yield (urlparse(url).netloc.removeprefix("www."), title, url,
                        m.group(0).strip() if m else "", f"{title}. {desc}")
@@ -140,9 +194,12 @@ def main():
         data = json.load(open(OUT, encoding="utf-8"))
     except (OSError, ValueError):
         data = {"items": []}
-    items = {i["url"]: i for i in data["items"]}
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    new, fetched = [], [0]
+    # Drop anything an older, looser filter let in.
+    items = {i["url"]: i for i in data["items"] if is_match(i["title"], i["url"], f"{i['title']} {i['url']} corsair")}
+    for i in items.values():
+        i.setdefault("notified", True)  # already announced by an earlier run
+    now_dt = datetime.now(timezone.utc)
+    now = now_dt.isoformat(timespec="seconds")
 
     def handle(results):
         for source, title, link, price, text in results:
@@ -150,8 +207,8 @@ def main():
             it = items.get(link)
             if it is None:
                 it = items[link] = dict(url=link, title=title, source=source, price=price, first_seen=now, last_seen=now)
-                new.append(it)
             it["last_seen"] = now
+            it["model"] = model_of(f"{title} {link}")
             if price:
                 it["price"] = price
             mk = detect_mk(text)
@@ -160,28 +217,53 @@ def main():
             country = country_in(text)
             if country:
                 it["country"], it["country_basis"] = country, "text"
-            elif not it.get("country") or it.get("country_basis") == "domain":
-                if fetched[0] < MAX_FETCH and not it.get("page_checked"):
-                    fetched[0] += 1; it["page_checked"] = True; time.sleep(1)
-                    pc = page_country(link)
-                    if pc:
-                        it["country"], it["country_basis"] = pc, "page"
-                if not it.get("country") and tld_country(link):
-                    it["country"], it["country_basis"] = tld_country(link), "domain"
 
     if not BRAVE_KEY:
         sys.exit("Set the BRAVE_API_KEY environment variable (repo secret on GitHub).")
     for q in QUERIES:
         print("Search:", q); handle(search(q)); time.sleep(DELAY)
 
+    # Check links before listing them. Sold and dead listings are final; the rest are re-checked.
+    def due(it):
+        if it.get("status") in ("sold", "dead"):
+            return False
+        last = it.get("checked")
+        return not last or it.get("status") == "unverified" or \
+            (now_dt - datetime.fromisoformat(last)).total_seconds() > CHECK_EVERY
+    todo = sorted((i for i in items.values() if due(i)), key=lambda i: i.get("checked", ""))[:MAX_CHECKS]
+    print(f"Checking {len(todo)} link(s)")
+    for it in todo:
+        it.setdefault("model", model_of(f"{it['title']} {it['url']}"))
+        before = it.get("status")
+        it["status"], it["status_reason"], html = check(it["url"], it["model"])
+        it["checked"] = now
+        print(f"  {it['status']:<10} {it['status_reason']:<35} {it['url']}")
+        if it["status"] == "unverified" and before == "ok":
+            it["status"] = "ok"  # a block or timeout does not undo an earlier successful check
+        if html and (not it.get("country") or it.get("country_basis") == "domain"):
+            pc = page_country(html)
+            if pc:
+                it["country"], it["country_basis"] = pc, "page"
+        if not it.get("country") and tld_country(it["url"]):
+            it["country"], it["country_basis"] = tld_country(it["url"]), "domain"
+        time.sleep(1)
+
+    live = lambda i: i.get("status") in ("ok", "unverified")
+    new = [i for i in items.values() if live(i) and not i.get("notified")]
+    for i in new:
+        i["notified"] = True
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({"updated": now, "items": sorted(items.values(), key=lambda i: i["first_seen"], reverse=True)},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"{len(new)} new, {len(items)} total")
+    counts = {s: sum(i.get("status") == s for i in items.values()) for s in ("ok", "unverified", "sold", "dead")}
+    print(f"{len(new)} new, {len(items)} total, {counts}")
     if new and NTFY_TOPIC:
-        body = "\n".join(f"[{i['source']}] {i['title']} {i.get('mk', '')} {i.get('country', '')} {i['price']}\n{i['url']}" for i in new)
+        body = "\n".join(f"[{i['source']}] {i['title']} {i.get('model', '')} {i.get('mk', '')} {i.get('country', '')} {i['price']}"
+                         f"{' (unverified)' if i['status'] == 'unverified' else ''}\n{i['url']}" for i in new)
         try:
-            requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=body.encode(), headers={"Title": f"{len(new)} new F24 listing(s)"}, timeout=15)
+            requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=body.encode(),
+                          headers={"Title": f"{len(new)} new Corsair listing(s)"}, timeout=15)
         except requests.RequestException:
             pass
 

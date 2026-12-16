@@ -1,6 +1,6 @@
 # F24 watch
 
-Free, self-updating dashboard for Farrier / Corsair F24 listings.
+Free, self-updating dashboard for Farrier / Corsair F24 and F27 listings. Every link is checked before it is listed: sold or dead ads are hidden, and ads on sites that block automated checks (YachtWorld, Boat24, Leboncoin, Apollo Duck...) are tagged "unverified".
 
 1. Create a GitHub repo and push these files.
 2. Settings > Pages > Deploy from branch > `main`, folder `/docs`.
