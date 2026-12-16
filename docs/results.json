@@ -1,6 +1,382 @@
 {
- "updated": "2026-12-16T16:32:35+00:00",
+ "updated": "2026-12-16T20:26:13+00:00",
  "items": [
+  {
+   "url": "https://www.yachtworld.com/boats-for-sale/type-sail/class-sail-trimaran/make-corsair/model-f-27/",
+   "title": "Corsair Trimaran F-27 boats for sale | YachtWorld",
+   "source": "yachtworld.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://180marine.com/pre-owned-trimarans-for-sale/1991-corsair-trimaran-f27",
+   "title": "1991 Corsair F-27 Trimaran — 180 Marine",
+   "source": "180marine.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
+  },
+  {
+   "url": "https://www.sailboatlistings.com/cgi-bin/saildata/db.cgi?db=default&uid=default&model=F-27&view_records=1&sb=date&so=descend",
+   "title": "Sailboat Listings sailboats for sale by owner.",
+   "source": "sailboatlistings.com",
+   "price": "$38,500",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "ok",
+   "status_reason": "",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "http://www.windcraft.net/index3271",
+   "title": "1898 Corsair F27 $34,900 - Windcraft - Corsair Trimarans and Other Fine Multihulls",
+   "source": "windcraft.net",
+   "price": "27 $",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "ok",
+   "status_reason": "",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://boatsign.com/for-sale/farrier-f27",
+   "title": "Farrier f27 Boats for Sale | Boatsign",
+   "source": "boatsign.com",
+   "price": "$ 55.500",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
+  },
+  {
+   "url": "https://180marine.com/pre-owned-trimarans-for-sale/1991-corsair-f-27-1-c7d5p",
+   "title": "1991 Corsair F-27 — 180 Marine",
+   "source": "180marine.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
+  },
+  {
+   "url": "https://180marine.com/pre-owned-trimarans-for-sale/1991-corsair-f-27-1",
+   "title": "1991 Corsair trimaran F-27 — 180 Marine",
+   "source": "180marine.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
+  },
+  {
+   "url": "https://www.yachtworld.com/boats-for-sale/type-sail/class-sail-trimaran/make-corsair/model-f27/",
+   "title": "Corsair Trimaran F27 boats for sale | YachtWorld",
+   "source": "yachtworld.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://cartersboat.com/2023/09/17/a-very-nice-corsair-f27-for-sale-heres-the-scoop-on-our-first-tri/",
+   "title": "A very nice Corsair F27 for sale – here’s the scoop on our first tri | Farrier F36/F39 Ravenswing – Trimaran Sailing",
+   "source": "cartersboat.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-27/",
+   "title": "Corsair F-27 boats for sale | YachtWorld",
+   "source": "yachtworld.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.boattrader.com/boats/make-corsair/model-f-27/",
+   "title": "Corsair F 27 boats for sale - Boat Trader",
+   "source": "boattrader.com",
+   "price": "$34,900,",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.multihulls-4sale.com/en/pre-owned/for-sale-trimarans/corsair/f27-616",
+   "title": "trimarans for sale Corsair F27 Corsair/F27 Multihulls World",
+   "source": "multihulls-4sale.com",
+   "price": "35 000 $",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "country": "United States",
+   "country_basis": "text",
+   "status": "ok",
+   "status_reason": "",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.boats.com/boats-for-sale/?make=corsair&model=f-27",
+   "title": "Corsair F 27 boats for sale - boats.com",
+   "source": "boats.com",
+   "price": "1990 $",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.yachtworld.com/yacht/1991-corsair-f-27-10151083/",
+   "title": "1991 Corsair F-27 Trimaran for sale - YachtWorld",
+   "source": "yachtworld.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.sailboatlistings.com/cgi-bin/saildata/db.cgi?uid=default&model=F-27&view_records=1&sb=date&so=descend",
+   "title": "Sailboat Listings sailboats for sale by owner.",
+   "source": "sailboatlistings.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "ok",
+   "status_reason": "",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.yachtworld.co.uk/boats-for-sale/type-sail/class-sail-trimaran/make-corsair/model-f27/country-united-states/",
+   "title": "Corsair Trimaran F27 boats for sale in United States | YachtWorld",
+   "source": "yachtworld.co.uk",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "country": "United States",
+   "country_basis": "text",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.boats.com/boats-for-sale/?make=corsair&model=f27",
+   "title": "Corsair F27 boats for sale - boats.com",
+   "source": "boats.com",
+   "price": "1989 $",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.yachtworld.com/boats-for-sale/type-sail/make-corsair/model-f27/hull-fiberglass/",
+   "title": "Sail Corsair F27 Fiberglass boats for sale | YachtWorld",
+   "source": "yachtworld.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.boat24.com/en/sailingboats/corsair-marine/corsair-marine-f27-sportscruiser/detail/644428/",
+   "title": "1991 Corsair Marine F27 Sportscruiser, EUR 33.333,-",
+   "source": "boat24.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.boat24.com/fi/purjeveneet/corsair-marine/corsair-marine-f27-sportscruiser/detail/644428/",
+   "title": "1991 Corsair Marine F27 Sportscruiser, EUR 33 333",
+   "source": "boat24.com",
+   "price": "EUR 125 000",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "country": "France",
+   "country_basis": "text",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f27/",
+   "title": "Corsair F27 boats for sale | YachtWorld",
+   "source": "yachtworld.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.yachtworld.com/boats-for-sale/type-sail/make-corsair/model-f27/worldregion-northamerica/",
+   "title": "Sail Corsair F27 boats for sale in North America | YachtWorld",
+   "source": "yachtworld.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://yachts.apolloduck.com/boat.phtml?id=817414",
+   "title": "Corsair F27 for sale British Virgin Islands, Corsair boats for sale, Corsair used boat sales, Corsair Sailing Yachts For Sale Corsair F27 - damaged mast - Apollo Duck",
+   "source": "yachts.apolloduck.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "status": "unverified",
+   "status_reason": "bot challenge",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://yachts.apolloduck.com/boat.phtml?id=771492",
+   "title": "Corsair F27 for sale UK, Corsair boats for sale, Corsair used boat sales, Corsair Sailing Yachts Auction Farrier Corsair Trimaran - Apollo Duck",
+   "source": "yachts.apolloduck.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "country": "United Kingdom",
+   "country_basis": "text",
+   "status": "unverified",
+   "status_reason": "bot challenge",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://yachts.apolloduck.com/boat.phtml?id=783248",
+   "title": "Corsair F27 for sale UK, Corsair boats for sale, Corsair used boat sales, Corsair Sailing Yachts For Sale Corsair F27 - Apollo Duck",
+   "source": "yachts.apolloduck.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "country": "United Kingdom",
+   "country_basis": "text",
+   "status": "unverified",
+   "status_reason": "bot challenge",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://yachts.apolloduck.com/boat.phtml?id=774107",
+   "title": "Corsair F27 for sale UK, Corsair boats for sale, Corsair used boat sales, Corsair Sailing Yachts For Sale F27 Trimaran - Apollo Duck",
+   "source": "yachts.apolloduck.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "country": "United Kingdom",
+   "country_basis": "text",
+   "status": "unverified",
+   "status_reason": "bot challenge",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://yachts.apolloduck.com/boat.phtml?id=784208",
+   "title": "Corsair F27 for sale UK, Corsair boats for sale, Corsair used boat sales, Corsair Sailing Yachts For Sale Corsair F27 Trimaran Shadowfax - Apollo Duck",
+   "source": "yachts.apolloduck.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "country": "United Kingdom",
+   "country_basis": "text",
+   "status": "unverified",
+   "status_reason": "bot challenge",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
+  {
+   "url": "https://www.apolloduck.com/boat/farrier-f27-for-sale/765744",
+   "title": "Farrier F27 for sale UK, Farrier boats for sale, Farrier used boat sales, Farrier Sailing Yachts For Sale Farrier Corsair F27 Trimaran - Apollo Duck",
+   "source": "apolloduck.com",
+   "price": "",
+   "first_seen": "2026-12-16T20:26:13+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "model": "F27",
+   "country": "United Kingdom",
+   "country_basis": "text",
+   "status": "unverified",
+   "status_reason": "bot challenge",
+   "checked": "2026-12-16T20:26:13+00:00",
+   "notified": true
+  },
   {
    "url": "https://www.ebay.com/b/Corsair-24-Pin-Computer-Power-Cables-Connectors/182097/bn_5857747",
    "title": "Corsair 24 Pin Computer Power Cables & Connectors for sale | eBay",
@@ -8,7 +384,12 @@
    "price": "",
    "first_seen": "2026-12-16T16:32:35+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://sailboat.guide/boo7gr",
@@ -18,59 +399,12 @@
    "first_seen": "2026-12-15T00:02:39+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
    "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=791053",
-   "title": "Hustler 30 for sale Ireland, Hustler boats for sale, Hustler used boat sales, Hustler Sailing Yachts For Sale Hustler 30 - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "",
-   "first_seen": "2026-12-15T00:02:39+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "country": "Ireland",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://www.apolloduck.com/boats/hirst-boat-builders/42-cruiser-stern",
-   "title": "Hirst Boat Builders 42 Cruiser Stern boats for sale International, used Hirst Boat Builders boats, new Hirst Boat Builders boat sales, free photo ads - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "£24,000",
-   "first_seen": "2026-12-12T21:22:58+00:00",
-   "last_seen": "2026-12-12T21:22:58+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=798044",
-   "title": "Beneteau Figaro I for sale Ireland, Beneteau boats for sale, Beneteau used boat sales, Beneteau Sailing Yachts For Sale Beneteau Figaro 1 - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "",
-   "first_seen": "2026-12-10T21:42:45+00:00",
-   "last_seen": "2026-12-15T00:02:39+00:00",
-   "mk": "MK1",
-   "country": "Ireland",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://www.sailboatlistings.com/cgi-bin/saildata/db.cgi?db=default&uid=default&view_records=1&ID=*&metatitle=trimaran&hull=trimaran&manufacturer=*&sb=10&so=ascend&nh=2",
-   "title": "trimaran",
-   "source": "sailboatlistings.com",
-   "price": "$29,950",
-   "first_seen": "2026-12-08T17:29:54+00:00",
-   "last_seen": "2026-12-16T01:47:24+00:00",
    "page_checked": true,
-   "country": "United States",
-   "country_basis": "page"
-  },
-  {
-   "url": "https://www.boat24.com/en/sailingboats/?deleted=473260",
-   "title": "Used Sail Boats",
-   "source": "boat24.com",
-   "price": "",
-   "first_seen": "2026-12-08T17:29:54+00:00",
-   "last_seen": "2026-12-15T00:02:39+00:00",
-   "page_checked": true
+   "notified": true,
+   "model": "F24",
+   "status": "dead",
+   "status_reason": "redirects to the home page",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24-mk-ii-299/",
@@ -80,28 +414,12 @@
    "first_seen": "2026-12-08T17:29:54+00:00",
    "last_seen": "2026-12-13T20:42:39+00:00",
    "mk": "MK2",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.apolloduck.com/dealer.phtml?bid=335&cid=1&scid=187&view=1&fx=MZN&oid=376&layout=3&seq=11",
-   "title": "Motor Boats for sale, Flybridge Motor Boats, used boats, new boat sales. Free photo ads - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "",
-   "first_seen": "2026-12-08T17:29:54+00:00",
-   "last_seen": "2026-12-15T00:02:39+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=788458",
-   "title": "Westerly Centaur for sale UK, Westerly boats for sale, Westerly used boat sales, Westerly Sailing Yachts For Sale Westerly Centaur 26ft - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-12-08T17:29:54+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.multihullcentre.com/corsair-marine-farrier-f24-mk1/",
@@ -109,18 +427,14 @@
    "source": "multihullcentre.com",
    "price": "",
    "first_seen": "2026-12-07T18:00:13+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.sailboatlistings.com/sailboats/CORSAIR%20TRIMARAN",
-   "title": "CORSAIR TRIMARAN sailboats for sale by owner.",
-   "source": "sailboatlistings.com",
-   "price": "$29,950",
-   "first_seen": "2026-12-07T18:00:13+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats/Sail/Multi-Hull/Corsair/F-24%20MkII",
@@ -130,228 +444,12 @@
    "first_seen": "2026-12-07T18:00:13+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
    "mk": "MK2",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.apolloduck.com/new/detail.phtml?id=4853",
-   "title": "Paragon Yachts, Paragon 25 for sale, Boats for sale, Used boat sales - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "",
-   "first_seen": "2026-12-07T18:00:13+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.apolloduck.com/new/detail.phtml?id=26",
-   "title": "Johnson, Johnson 5 HP for sale, Boats for sale, Used boat sales - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "",
-   "first_seen": "2026-12-07T18:00:13+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.apolloduck.com/boats.phtml?id=3336&mi=36047",
-   "title": "Stormcat Stormbreaker boats for sale International, used Stormcat boats, new Stormcat boat sales, free photo ads - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-12-07T18:00:13+00:00",
-   "last_seen": "2026-12-13T20:42:39+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=782873",
-   "title": "Dehler 34 for sale UK, Dehler boats for sale, Dehler used boat sales, Dehler Sailing Yachts For Sale Dehler 34 - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-12-05T23:40:02+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://www.apolloduck.com/dealer.phtml?next=20&bid=335&fx=CAD&layout=1&view=1&sort=0&limit=10&f=0&oid=376&cid=86&scid=909",
-   "title": "Fishing Boats for sale, Sportfisherman Fishing Boats, used boats, new boat sales. Free photo ads - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-12-05T00:25:50+00:00",
-   "last_seen": "2026-12-05T00:25:50+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://yachts.apolloduck.com/dealer.phtml?next=40&bid=955&fx=GBP&layout=1&view=1&sort=0&limit=10&f=0",
-   "title": "Yachts for sale, used yachts, new sailing yacht sales, free photo ads - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-12-05T00:25:50+00:00",
-   "last_seen": "2026-12-05T23:40:02+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.sailboatlistings.com/cgi-bin/saildata/db.cgi?uid=default&keyword=trimaran&view_records=1date&nh=1&sb=33&so=descend",
-   "title": "trimaran sailboats for sale by owner.",
-   "source": "sailboatlistings.com",
-   "price": "",
-   "first_seen": "2026-12-04T14:10:25+00:00",
-   "last_seen": "2026-12-09T19:46:44+00:00",
    "page_checked": true,
-   "country": "United States",
-   "country_basis": "page"
-  },
-  {
-   "url": "https://multihull.de/markt/trimarane.htm",
-   "title": "Bootsmarkt - Trimarane",
-   "source": "multihull.de",
-   "price": "€ 34.500,",
-   "first_seen": "2026-12-04T14:10:25+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true,
-   "country": "Germany",
-   "country_basis": "domain"
-  },
-  {
-   "url": "https://180marine.com/pre-owned-trimarans-for-sale",
-   "title": "Used Corsair Trimaran Listings — 180 Marine",
-   "source": "180marine.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK2",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.rightboat.com/boats-for-sale/corsair",
-   "title": "Corsair Trimarans for sale | Rightboat",
-   "source": "rightboat.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true,
-   "mk": "MK2",
-   "country": "United States",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://www.sailboatlistings.com/cgi-bin/saildata/db.cgi?db=default&uid=default&view_records=1&ID=*&manufacturer=Corsair&sb=5&so=ascend",
-   "title": "Corsair sailboats for sale by owner.",
-   "source": "sailboatlistings.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true,
-   "country": "United States",
-   "country_basis": "page"
-  },
-  {
-   "url": "https://www.yachtworld.com/boats-for-sale/type-sail/class-sail-trimaran/make-corsair/",
-   "title": "Corsair Trimaran boats for sale | YachtWorld",
-   "source": "yachtworld.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK2",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/",
-   "title": "Corsair boats for sale | YachtWorld",
-   "source": "yachtworld.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK2",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.sailboatlistings.com/cgi-bin/saildata/db.cgi?db=default&uid=default&view_records=1&manufacturer=Corsair&length=24&sb=32&so=ascend",
-   "title": "Corsair sailboats for sale by owner.",
-   "source": "sailboatlistings.com",
-   "price": "$29,950",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true,
-   "country": "United States",
-   "country_basis": "page"
-  },
-  {
-   "url": "https://www.sailboatlistings.com/cgi-bin/saildata/db.cgi?uid=default&keyword=trimaran&view_records=1date&sb=10&so=ascend&nh=3",
-   "title": "trimaran sailboats for sale by owner.",
-   "source": "sailboatlistings.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-04T14:10:25+00:00",
-   "mk": "MK2",
-   "page_checked": true,
-   "country": "United States",
-   "country_basis": "page"
-  },
-  {
-   "url": "https://www.sailboatlistings.com/cgi-bin/saildata/db.cgi?db=default&uid=default&view_records=1&ID=*&metatitle=trimaran&hull=trimaran&manufacturer=*&sb=32&so=descend&nh=2",
-   "title": "trimaran",
-   "source": "sailboatlistings.com",
-   "price": "$29,950",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-13T20:42:39+00:00",
-   "page_checked": true,
-   "country": "United States",
-   "country_basis": "page",
-   "mk": "MK2"
-  },
-  {
-   "url": "https://www.boat24.com/en/sailingboats/?deleted=394395",
-   "title": "Used Sail Boats",
-   "source": "boat24.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.boat24.com/uk/sailingboats/corsair-36-folding-trimaran/detail/632117/",
-   "title": "2003 Corsair 36 folding trimaran, EUR 85,000",
-   "source": "boat24.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.boat24.com/en/usedboats/?cou=0&rgo=49",
-   "title": "Used boats Sweden - Find your ideal boat on Boat24",
-   "source": "boat24.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK2",
-   "country": "Sweden",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://www.boat24.com/uk/secondhandboats/netherlands/?cou=NL&amp;rgo=469",
-   "title": "Netherlands Buy a used boat - over 18'000 used boats for sale",
-   "source": "boat24.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-15T00:02:39+00:00",
-   "country": "Netherlands",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=797920",
-   "title": "Jaguar 25 for sale UK, Jaguar boats for sale, Jaguar used boat sales, Jaguar Sailing Yachts For Sale Jaguar 25 - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "",
-   "first_seen": "2026-12-03T19:12:25+00:00",
-   "last_seen": "2026-12-03T19:12:25+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/1994-corsair-f-24-mk-1",
@@ -361,7 +459,12 @@
    "first_seen": "2026-12-02T14:45:51+00:00",
    "last_seen": "2026-12-09T03:07:17+00:00",
    "mk": "MK1",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "http://www.boatshop24.com/de/corsair-f24-mk1/Segelboote/366",
@@ -369,7 +472,12 @@
    "source": "boatshop24.com",
    "price": "",
    "first_seen": "2026-12-02T14:45:51+00:00",
-   "last_seen": "2026-12-02T14:45:51+00:00"
+   "last_seen": "2026-12-02T14:45:51+00:00",
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/1997-corsair-f-24-mk-ii",
@@ -379,29 +487,12 @@
    "first_seen": "2026-12-01T08:19:39+00:00",
    "last_seen": "2026-12-02T14:45:51+00:00",
    "mk": "MK2",
-   "page_checked": true
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=779744",
-   "title": "Yamaha 25 for sale UK, Yamaha boats for sale, Yamaha used boat sales, Yamaha Sailing Yachts For Sale 1975 Yamaha 25II - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-12-01T08:19:39+00:00",
-   "last_seen": "2026-12-02T14:45:51+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat/achilles-24-for-sale/792589",
-   "title": "Achilles 24 for sale UK, Achilles boats for sale, Achilles used boat sales, Achilles Sailing Yachts For Sale Achilles 24 sailing cruiser - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-12-01T08:19:39+00:00",
-   "last_seen": "2026-12-06T23:47:46+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/1995-corsair-f-24-mkii",
@@ -411,7 +502,12 @@
    "first_seen": "2026-11-30T17:56:48+00:00",
    "last_seen": "2026-12-06T23:47:46+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "sold",
+   "status_reason": "title says sold",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.apolloduck.com/boat/corsair-f24-for-sale/764255",
@@ -419,58 +515,14 @@
    "source": "apolloduck.com",
    "price": "",
    "first_seen": "2026-11-30T17:56:48+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "country": "United Kingdom",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://www.apolloduck.com/private-boats-for-sale/sailing-yachts/trimaran",
-   "title": "Sailing Yachts for sale, Trimaran Sailing Yachts, used boats, new boat sales. Free photo ads - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "",
-   "first_seen": "2026-11-30T17:56:48+00:00",
-   "last_seen": "2026-12-04T14:10:25+00:00"
-  },
-  {
-   "url": "https://www.apolloduck.com/dealer.phtml?bid=335&cid=7&view=1&fx=BSD&layout=1",
-   "title": "Sailing Dinghies for sale, used boats, new boat sales. Free photo ads - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-30T17:56:48+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.apolloduck.com/boats-for-sale/sailing-yachts/hasselteraak?next=440&sort=0&fx=USD&limit=10&cid=2",
-   "title": "Sailing Yachts for sale, used boats, new boat sales. Free photo ads - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-30T17:56:48+00:00",
-   "last_seen": "2026-12-06T23:47:46+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=797777",
-   "title": "Leisure 23 for sale UK, Leisure boats for sale, Leisure used boat sales, Leisure Sailing Yachts For Sale Leisure 23 - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-30T17:56:48+00:00",
-   "last_seen": "2026-12-05T14:58:17+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://www.apolloduck.com/dealer.phtml?next=1500&bid=335&fx=BSD&layout=1&view=1&sort=0&limit=10&f=0&oid=376&cid=197",
-   "title": "Sport Boats for sale, used boats, new boat sales. Free photo ads - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-30T17:56:48+00:00",
-   "last_seen": "2026-12-09T19:46:44+00:00",
-   "mk": "MK1",
-   "page_checked": true
+   "country_basis": "text",
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "bot challenge",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/1995-corsair-24ft-mkii",
@@ -478,9 +530,14 @@
    "source": "180marine.com",
    "price": "$ 23,000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.listingsport.com/sailboats/corsair/f-24/for-sale",
@@ -488,8 +545,13 @@
    "source": "listingsport.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "ok",
+   "status_reason": "",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/1994-corsair-f-24-mkii",
@@ -497,9 +559,14 @@
    "source": "180marine.com",
    "price": "$ 29,900",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/1997-corsair-f24-mk-ii",
@@ -507,9 +574,14 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "http://www.windcraft.net/indexf21d.html?option=com_content&task=view&id=236&Itemid=47",
@@ -517,9 +589,14 @@
    "source": "windcraft.net",
    "price": "$34,500",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "ok",
+   "status_reason": "",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://dailyboats.com/us/boats-for-sale/type-sail/class-sail-trimaran/make-corsair/model-corsair-farrier-f24/",
@@ -527,8 +604,13 @@
    "source": "dailyboats.com",
    "price": "$23,501",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.boattrader.com/boats/make-corsair/model-f24-mki/hulltype-trimaran/",
@@ -536,9 +618,14 @@
    "source": "boattrader.com",
    "price": "$21,900,",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK1",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24-mkii/",
@@ -546,10 +633,15 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK2",
    "country": "United States",
-   "country_basis": "text"
+   "country_basis": "text",
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-24/",
@@ -557,9 +649,14 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "page_checked": true,
-   "mk": "MK2"
+   "mk": "MK2",
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://boatsector.com/boats/57080/corsair-f-24-mk-i/",
@@ -567,11 +664,16 @@
    "source": "boatsector.com",
    "price": "€ 25,500",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK1",
    "page_checked": true,
    "country": "France",
-   "country_basis": "page"
+   "country_basis": "page",
+   "notified": true,
+   "model": "F24",
+   "status": "ok",
+   "status_reason": "",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/type-sail/class-sail-trimaran/make-corsair/model-f-24-mkii/",
@@ -579,9 +681,14 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://boatsign.com/for-sale/trimaran-corsair-f24",
@@ -589,9 +696,14 @@
    "source": "boatsign.com",
    "price": "$ 28.000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK1",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "ok",
+   "status_reason": "",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/2001-corsair-f24",
@@ -601,7 +713,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T01:47:24+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/yacht/1999-corsair-f-24-mkii-9537212/",
@@ -609,29 +726,14 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK2",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.boattrader.com/boats/type-sail/class-sail-trimaran/make-corsair/",
-   "title": "Corsair Trimaran Sailboats for sale - Boat Trader",
-   "source": "boattrader.com",
-   "price": "",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-02T14:45:51+00:00",
-   "mk": "MK2",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.boattrader.com/boats/make-corsair/hulltype-trimaran/",
-   "title": "Corsair Trimaran boats for sale - Boat Trader",
-   "source": "boattrader.com",
-   "price": "$29,000,",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-13T20:42:39+00:00",
    "page_checked": true,
-   "mk": "MK2"
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/2002-corsair-f24-mkii",
@@ -641,29 +743,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-06T23:47:46+00:00",
    "mk": "MK2",
-   "page_checked": true
-  },
-  {
-   "url": "https://dailyboats.com/us/boats-for-sale/type-sail/class-sail-trimaran/make-corsair/condition-used/",
-   "title": "Used sailing trimarans Corsair for sale - Daily Boats",
-   "source": "dailyboats.com",
-   "price": "",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK2",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.sailboatlistings.com/cgi-bin/saildata/db.cgi?uid=default&keyword=trimaran&view_records=1date&nh=2&sb=10&so=ascend",
-   "title": "trimaran sailboats for sale by owner.",
-   "source": "sailboatlistings.com",
-   "price": "$29,950",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK2",
    "page_checked": true,
-   "country": "United States",
-   "country_basis": "page"
+   "notified": true,
+   "model": "F24",
+   "status": "sold",
+   "status_reason": "title says sold",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.sailingtexas.com/scorsairf24.html",
@@ -671,9 +756,14 @@
    "source": "sailingtexas.com",
    "price": "$39,950,",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "country": "United Kingdom",
-   "country_basis": "text"
+   "country_basis": "text",
+   "notified": true,
+   "model": "F24",
+   "status": "sold",
+   "status_reason": "page says sold or no longer available",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.sailboatlistings.com/cgi-bin/saildata/db.cgi?db=default&uid=default&websearch=1&keyword=F24&view_records=SearchbyKeyword&sb=10&so=descend",
@@ -681,31 +771,13 @@
    "source": "sailboatlistings.com",
    "price": "$29,950",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.leboncoin.fr/ck/nautisme/gennaker",
-   "title": "Gennaker d'occasion - Nautisme - leboncoin",
-   "source": "leboncoin.fr",
-   "price": "2 33 500 €",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK2",
-   "country": "France",
-   "country_basis": "domain",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.leboncoin.fr/nautisme/offres/basse_normandie/p-14/",
-   "title": "Voilier, bateau occasion Basse-Normandie - nos annonces leboncoin - page 14",
-   "source": "leboncoin.fr",
-   "price": "24 30 000 €",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "country": "France",
-   "country_basis": "domain",
-   "page_checked": true
+   "last_seen": "2026-12-16T20:26:13+00:00",
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "ok",
+   "status_reason": "",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.leboncoin.fr/ad/nautisme/2824568245",
@@ -713,22 +785,16 @@
    "source": "leboncoin.fr",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK1",
    "country": "France",
    "country_basis": "domain",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.leboncoin.fr/nautisme/offres/basse_normandie/calvados/p-5/",
-   "title": "Voilier, bateau occasion Calvados - nos annonces leboncoin - page 5",
-   "source": "leboncoin.fr",
-   "price": "15 27 000 €",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "country": "France",
-   "country_basis": "domain",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.boat24.com/en/sailingboats/corsair/corsair-f24-mkii/detail/733911/",
@@ -736,9 +802,14 @@
    "source": "boat24.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.boat24.com/en/sailingboats/corsair-marine/corsair-marine-f-24-mk-ii/detail/611760/",
@@ -748,7 +819,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.boat24.com/en/sailingboats/corsair/corsair-24/detail/673239/",
@@ -757,7 +833,12 @@
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/yacht/1999-corsair-f-24-mk-ii-299-9606158/",
@@ -766,7 +847,12 @@
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/yacht/1996-corsair-f-24-mk-ii-38-9724429/",
@@ -775,7 +861,12 @@
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24/",
@@ -784,7 +875,12 @@
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24-mk-ii/",
@@ -794,7 +890,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f24-mkii/",
@@ -804,7 +905,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f24-mki/",
@@ -814,7 +920,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
    "mk": "MK1",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24-mk2/",
@@ -824,7 +935,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/yacht/1992-corsair-f-24-mk-1-6-9413826/",
@@ -833,7 +949,12 @@
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/type-sail/make-corsair/model-f-24-mkii/worldregion-northamerica/",
@@ -841,9 +962,14 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-06T23:47:46+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24-mk-ii-74/",
@@ -853,7 +979,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
    "mk": "MK2",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/yacht/1994-corsair-f24-mki-10197445/",
@@ -863,7 +994,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
    "mk": "MK1",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/type-sail/make-corsair/model-f-24-mkii/",
@@ -873,7 +1009,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
    "mk": "MK1",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.apolloduck.com/boat/corsair-f24-for-sale/714870",
@@ -881,10 +1022,15 @@
    "source": "apolloduck.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-06T23:47:46+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK1",
    "country": "United Kingdom",
-   "country_basis": "text"
+   "country_basis": "text",
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "bot challenge",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://m.apolloduck.com/boat.phtml?id=470993",
@@ -894,7 +1040,12 @@
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-06T23:47:46+00:00",
    "country": "United Kingdom",
-   "country_basis": "text"
+   "country_basis": "text",
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "ConnectionError",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://yachts.apolloduck.com/boat.phtml?id=764255",
@@ -902,137 +1053,15 @@
    "source": "yachts.apolloduck.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
+   "last_seen": "2026-12-16T20:26:13+00:00",
    "mk": "MK1",
    "country": "United Kingdom",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boats/s&s?fx=GBP&id=&limit=10&next=80&sort=0",
-   "title": "Yachts for sale, used yachts, new sailing yacht sales, free photo ads - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "1 1993 £",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://yachts.apolloduck.com/new/products.phtml?id=563",
-   "title": "Seaswirl for sale, Boats for sale, Used boat sales - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-01T08:19:39+00:00",
-   "mk": "MK1"
-  },
-  {
-   "url": "https://yachts.apolloduck.com/dealer.phtml?bid=975",
-   "title": "Yachts for sale, used yachts, new sailing yacht sales, free photo ads - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://www.apolloduck.com/dealer.phtml?next=430&bid=335&fx=BIF&layout=1&view=1&sort=0&limit=10&f=0&cid=1&scid=567",
-   "title": "Motor Boats for sale, Sports Cruiser Motor Boats, used boats, new boat sales. Free photo ads - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "page_checked": true
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=801549",
-   "title": "Vivacity 24 for sale UK, Vivacity boats for sale, Vivacity used boat sales, Vivacity Sailing Yachts For Sale Vivacity 24 - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=763646",
-   "title": "Beneteau First 30E for sale Ireland, Beneteau boats for sale, Beneteau used boat sales, Beneteau Sailing Yachts For Sale Beneteau First 30E - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-11-29T18:39:56+00:00",
-   "mk": "MK1",
-   "country": "Ireland",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=791323",
-   "title": "Cornish Crabbers Cutter 24 for sale UK, Cornish Crabbers boats for sale, Cornish Crabbers used boat sales, Cornish Crabbers Sailing Yachts For Sale Cornish Cutter 24 - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=793412",
-   "title": "Moody 29 for sale UK, Moody boats for sale, Moody used boat sales, Moody Sailing Yachts For Sale Moody 29 - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://www.apolloduck.com/boat/skanner-24-for-sale/748618",
-   "title": "Skanner 24 for sale Ireland, Skanner boats for sale, Skanner used boat sales, Skanner Sailing Yachts For Sale 1986 Gaff Rigged Cutter 24 ft - Apollo Duck",
-   "source": "apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-06T23:47:46+00:00",
-   "mk": "MK1",
-   "country": "Ireland",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=794213",
-   "title": "Swallow Boats Bay Cruiser 23 for sale UK, Swallow Boats boats for sale, Swallow Boats used boat sales, Swallow Boats Sailing Yachts For Sale Bay Cruiser 23 - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-16T16:32:35+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=763397",
-   "title": "Contessa 26 for sale UK, Contessa boats for sale, Contessa used boat sales, Contessa Sailing Yachts For Sale CONTESSA 26 WITH 4 WHEEL TRAILER - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-07T18:00:13+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
-  },
-  {
-   "url": "https://yachts.apolloduck.com/boat.phtml?id=785141",
-   "title": "Omega 34 for sale UK, Omega boats for sale, Omega used boat sales, Omega Sailing Yachts For Sale Omega 34 - Apollo Duck",
-   "source": "yachts.apolloduck.com",
-   "price": "£25,000",
-   "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-11-29T18:39:56+00:00",
-   "mk": "MK1",
-   "country": "United Kingdom",
-   "country_basis": "text"
+   "country_basis": "text",
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "bot challenge",
+   "checked": "2026-12-16T20:26:13+00:00"
   },
   {
    "url": "https://www.boatshop24.com/us/corsair-f-24-mk1/Sailboat/1163533",
@@ -1041,7 +1070,12 @@
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
    "last_seen": "2026-12-16T16:32:35+00:00",
-   "page_checked": true
+   "page_checked": true,
+   "notified": true,
+   "model": "F24",
+   "status": "unverified",
+   "status_reason": "HTTP 403",
+   "checked": "2026-12-16T20:26:13+00:00"
   }
  ]
 }
