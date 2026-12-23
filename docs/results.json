@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:56:14+00:00",
+ "updated": "2026-12-23T22:27:29+00:00",
  "items": [
   {
    "url": "https://www.yachtworld.com/yacht/1991-corsair-f27-9159238/",
@@ -7,11 +7,11 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-12-21T13:55:18+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -55,7 +55,7 @@
    "country_basis": "text",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -70,7 +70,7 @@
    "country_basis": "text",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -85,7 +85,7 @@
    "country_basis": "text",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -94,11 +94,11 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -107,7 +107,7 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "sold",
    "status_reason": "page says sold or no longer available",
@@ -120,7 +120,7 @@
    "source": "sailboatlistings.com",
    "price": "$38,500",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "dead",
    "status_reason": "page no longer mentions the F27",
@@ -133,7 +133,7 @@
    "source": "windcraft.net",
    "price": "27 $",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "ok",
    "status_reason": "",
@@ -146,7 +146,7 @@
    "source": "boatsign.com",
    "price": "$ 55.500",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "sold",
    "status_reason": "page says sold or no longer available",
@@ -159,7 +159,7 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "sold",
    "status_reason": "page says sold or no longer available",
@@ -172,7 +172,7 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "sold",
    "status_reason": "page says sold or no longer available",
@@ -185,11 +185,11 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -198,11 +198,11 @@
    "source": "cartersboat.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -211,11 +211,11 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -224,11 +224,11 @@
    "source": "boattrader.com",
    "price": "27 $",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -237,7 +237,7 @@
    "source": "multihulls-4sale.com",
    "price": "35 000 $",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "country": "United States",
    "country_basis": "text",
@@ -252,11 +252,11 @@
    "source": "boats.com",
    "price": "1990 $",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -265,11 +265,11 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -278,7 +278,7 @@
    "source": "sailboatlistings.com",
    "price": "$38,500",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "dead",
    "status_reason": "page no longer mentions the F27",
@@ -291,13 +291,13 @@
    "source": "yachtworld.co.uk",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "country": "United States",
    "country_basis": "text",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -306,11 +306,11 @@
    "source": "boats.com",
    "price": "1989 $",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -319,11 +319,11 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -332,11 +332,11 @@
    "source": "boat24.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -345,13 +345,13 @@
    "source": "boat24.com",
    "price": "EUR 125 000",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "country": "France",
    "country_basis": "text",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -360,11 +360,11 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -373,11 +373,11 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -386,11 +386,11 @@
    "source": "yachts.apolloduck.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -399,13 +399,13 @@
    "source": "yachts.apolloduck.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "country": "United Kingdom",
    "country_basis": "text",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -414,13 +414,13 @@
    "source": "yachts.apolloduck.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "country": "United Kingdom",
    "country_basis": "text",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -429,13 +429,13 @@
    "source": "yachts.apolloduck.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "country": "United Kingdom",
    "country_basis": "text",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -444,13 +444,13 @@
    "source": "yachts.apolloduck.com",
    "price": "",
    "first_seen": "2026-12-16T20:26:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "model": "F27",
    "country": "United Kingdom",
    "country_basis": "text",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -465,7 +465,7 @@
    "country_basis": "text",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "notified": true
   },
   {
@@ -480,7 +480,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://sailboat.guide/boo7gr",
@@ -510,7 +510,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.multihullcentre.com/corsair-marine-farrier-f24-mk1/",
@@ -518,14 +518,14 @@
    "source": "multihullcentre.com",
    "price": "",
    "first_seen": "2026-12-07T18:00:13+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK1",
    "page_checked": true,
    "notified": true,
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats/Sail/Multi-Hull/Corsair/F-24%20MkII",
@@ -540,7 +540,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/1994-corsair-f-24-mk-1",
@@ -568,7 +568,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/1997-corsair-f-24-mk-ii",
@@ -606,14 +606,14 @@
    "source": "apolloduck.com",
    "price": "",
    "first_seen": "2026-11-30T17:56:48+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "country": "United Kingdom",
    "country_basis": "text",
    "notified": true,
    "model": "F24",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/1995-corsair-24ft-mkii",
@@ -621,7 +621,7 @@
    "source": "180marine.com",
    "price": "$ 23,000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK2",
    "page_checked": true,
    "notified": true,
@@ -636,7 +636,7 @@
    "source": "listingsport.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "page_checked": true,
    "notified": true,
    "model": "F24",
@@ -650,7 +650,7 @@
    "source": "180marine.com",
    "price": "$ 29,900",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK2",
    "page_checked": true,
    "notified": true,
@@ -665,7 +665,7 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK2",
    "page_checked": true,
    "notified": true,
@@ -680,7 +680,7 @@
    "source": "windcraft.net",
    "price": "$34,500",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK2",
    "page_checked": true,
    "notified": true,
@@ -695,13 +695,13 @@
    "source": "dailyboats.com",
    "price": "$23,501",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "page_checked": true,
    "notified": true,
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00",
+   "checked": "2026-12-23T22:27:29+00:00",
    "country": "United Kingdom",
    "country_basis": "text"
   },
@@ -711,14 +711,14 @@
    "source": "boattrader.com",
    "price": "$21,900,",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK1",
    "page_checked": true,
    "notified": true,
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24-mkii/",
@@ -726,7 +726,7 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK2",
    "country": "United States",
    "country_basis": "text",
@@ -734,7 +734,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-24/",
@@ -742,14 +742,14 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "page_checked": true,
    "mk": "MK2",
    "notified": true,
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://boatsector.com/boats/57080/corsair-f-24-mk-i/",
@@ -757,7 +757,7 @@
    "source": "boatsector.com",
    "price": "€ 25,500",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK1",
    "page_checked": true,
    "country": "France",
@@ -774,14 +774,14 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK2",
    "page_checked": true,
    "notified": true,
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://boatsign.com/for-sale/trimaran-corsair-f24",
@@ -789,7 +789,7 @@
    "source": "boatsign.com",
    "price": "$ 22.000",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK1",
    "page_checked": true,
    "notified": true,
@@ -804,7 +804,7 @@
    "source": "180marine.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-20T11:27:11+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK2",
    "page_checked": true,
    "notified": true,
@@ -819,14 +819,14 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK2",
    "page_checked": true,
    "notified": true,
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://180marine.com/pre-owned-trimarans-for-sale/2002-corsair-f24-mkii",
@@ -849,7 +849,7 @@
    "source": "sailingtexas.com",
    "price": "$39,950,",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "country": "United Kingdom",
    "country_basis": "text",
    "notified": true,
@@ -864,7 +864,7 @@
    "source": "sailboatlistings.com",
    "price": "$29,950",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "page_checked": true,
    "notified": true,
    "model": "F24",
@@ -878,7 +878,7 @@
    "source": "leboncoin.fr",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK1",
    "country": "France",
    "country_basis": "domain",
@@ -887,7 +887,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.boat24.com/en/sailingboats/corsair/corsair-f24-mkii/detail/733911/",
@@ -895,14 +895,14 @@
    "source": "boat24.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK2",
    "page_checked": true,
    "notified": true,
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.boat24.com/en/sailingboats/corsair-marine/corsair-marine-f-24-mk-ii/detail/611760/",
@@ -917,7 +917,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.boat24.com/en/sailingboats/corsair/corsair-24/detail/673239/",
@@ -931,7 +931,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/yacht/1999-corsair-f-24-mk-ii-299-9606158/",
@@ -945,7 +945,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/yacht/1996-corsair-f-24-mk-ii-38-9724429/",
@@ -959,7 +959,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24/",
@@ -973,7 +973,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24-mk-ii/",
@@ -988,7 +988,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f24-mkii/",
@@ -1003,7 +1003,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f24-mki/",
@@ -1018,7 +1018,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24-mk2/",
@@ -1033,7 +1033,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/yacht/1992-corsair-f-24-mk-1-6-9413826/",
@@ -1047,7 +1047,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/type-sail/make-corsair/model-f-24-mkii/worldregion-northamerica/",
@@ -1055,14 +1055,14 @@
    "source": "yachtworld.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK2",
    "page_checked": true,
    "notified": true,
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/make-corsair/model-f-24-mk-ii-74/",
@@ -1077,7 +1077,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/yacht/1994-corsair-f24-mki-10197445/",
@@ -1092,7 +1092,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.yachtworld.com/boats-for-sale/type-sail/make-corsair/model-f-24-mkii/",
@@ -1107,7 +1107,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.apolloduck.com/boat/corsair-f24-for-sale/714870",
@@ -1115,7 +1115,7 @@
    "source": "apolloduck.com",
    "price": "",
    "first_seen": "2026-11-29T18:27:26+00:00",
-   "last_seen": "2026-12-23T12:56:14+00:00",
+   "last_seen": "2026-12-23T22:27:29+00:00",
    "mk": "MK1",
    "country": "United Kingdom",
    "country_basis": "text",
@@ -1123,7 +1123,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://m.apolloduck.com/boat.phtml?id=470993",
@@ -1138,7 +1138,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "ConnectionError",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://yachts.apolloduck.com/boat.phtml?id=764255",
@@ -1154,7 +1154,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "bot challenge",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   },
   {
    "url": "https://www.boatshop24.com/us/corsair-f-24-mk1/Sailboat/1163533",
@@ -1168,7 +1168,7 @@
    "model": "F24",
    "status": "unverified",
    "status_reason": "HTTP 403",
-   "checked": "2026-12-23T12:56:14+00:00"
+   "checked": "2026-12-23T22:27:29+00:00"
   }
  ]
 }
