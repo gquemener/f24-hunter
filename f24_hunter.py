@@ -29,7 +29,8 @@ def model_of(text):
     return "F" + (m.group(1) or m.group(2)) if m else ""
 
 # --- Prices -----------------------------------------------------------------
-_CUR = r"(?:US\s?\$|AU?\s?\$|CA?\s?\$|NZ\s?\$|€|\$|£|\b(?:EUR|USD|GBP|AUD|CAD|NZD|CHF|SEK|NOK|DKK)\b)"
+# No space in A$ or CA$: "F-25A $25,000" and "Ventura CA $54,900" are US dollars.
+_CUR = r"(?:US\s?\$|(?<![\w\-])(?:AU?|CA?|NZ)\$|€|\$|£|\b(?:EUR|USD|GBP|AUD|CAD|NZD|CHF|SEK|NOK|DKK)\b)"
 _AMOUNT = r"(?<![\d.,])(?:\d{1,3}(?:[ .,'\u00a0\u202f]\d{3})+|\d{4,6})(?:[.,]\d{2})?(?!\d)"
 PRICE = re.compile(rf"(?P<c1>{_CUR})\s?(?P<a1>{_AMOUNT})|(?P<a2>{_AMOUNT})\s?(?P<c2>{_CUR})(?!\s?\d)", re.I)
 PRICE_RANGE = (5_000, 400_000)  # anything else is a year, a deposit, a spare part or another boat
