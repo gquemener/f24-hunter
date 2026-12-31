@@ -1,8 +1,6 @@
 name: Hunt for F24s
 on:
-  schedule:
-    - cron: "0 6,18 * * *"   # twice a day
-  workflow_dispatch: {}      # lets you run it from the Actions tab
+  workflow_dispatch: {}      # triggered twice a day by cron-job.org, or by hand from the Actions tab
 permissions:
   contents: write
 jobs:
