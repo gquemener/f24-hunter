@@ -21,7 +21,7 @@ _NUM = r"(22|24|25|27|28|31|32)(?:[\s\-]?(?:SR|RX|AX|CC|UC|1D|R|C|A)|ft)?\b"
 MODEL = re.compile(rf"\b(?:corsair|farrier)[\s\-_]*(?:marine[\s\-_]*)?(?:f[\s\-]?)?{_NUM}|\bf[\s\-]?{_NUM}", re.I)
 CONTEXT = re.compile(r"corsair|farrier|trimaran|multihull|dragonfly", re.I)
 # Fighter jets, cars, Chris-Craft Corsair motorboats and Corsair computer parts share these names.
-NOISE = re.compile(r"\b(fiat|ferrari|fokker|bmw|raptor|lockheed|chris[\s\-]?craft|ddr\d?|monitor|keyboard|"
+NOISE = re.compile(r"\b(fiat|ferrari|fokker|bmw|raptor|lockheed|chris[\s\-]?craft|ddr\d?|monitor|keyboard|cables?|trampolines?|"
                    r"\d+\s*(?:gb|hz|inch))\b", re.I)
 
 def model_of(text):
@@ -65,11 +65,14 @@ def page_price(html):
     return f"{cur} {amount:,}"
 
 def is_single_ad(url):
-    """False for search and category pages: the price quoted there belongs to an arbitrary boat."""
+    """False for search, category, product and blog pages: we only want the page of one boat."""
     u = urlparse(url)
-    if re.search(r"/(?:make|type|class|model)-", u.path) or re.search(r"\b(?:make|model|keyword|websearch|view_records)=", u.query):
+    if re.search(r"/(?:make|type|class|model)-|/(?:b|prod|products?|review|sold-boat)/|/20\d\d/\d\d/", u.path) \
+            or re.search(r"\b(?:make|model|keyword|websearch|view_records|boatclasscode)=", u.query):
         return False
-    return bool(re.search(r"\d{3}", u.path) or re.search(r"\bid=\d{2,}", u.query, re.I))
+    # Ads carry an id or a year. Small dealers use a bare name instead: /corsair-f24-mk1/
+    return bool(re.search(r"\d{3}", u.path) or re.search(r"\bid=\d{2,}", u.query, re.I)
+                or ("/" not in u.path.strip("/") and MODEL.search(u.path)))
 
 def fetch_rates(fallback):
     """Units of each currency per euro (European Central Bank rates, no key needed)."""
@@ -90,7 +93,7 @@ def daily_prices(items, day):
     by_model = {}
     for i in items:
         eur = i.get("price_eur")
-        if eur and i.get("model") and is_single_ad(i["url"]) and eur <= CHART_MAX_EUR.get(i["model"], eur):
+        if eur and i.get("model") and eur <= CHART_MAX_EUR.get(i["model"], eur):
             # the same boat is often advertised on several sites at the same price
             by_model.setdefault(i["model"], set()).add(eur)
     return [{"date": day, "model": m, "n": len(v), "median": round(statistics.median(v)), "min": min(v), "max": max(v)}
@@ -100,7 +103,7 @@ def is_match(title, url, text):
     # The model must be in the title or the URL: search snippets often quote a sidebar or a
     # "similar boats" block, which made us list Hustler 30s and Westerlys as F24s.
     head = f"{title} {url}"
-    return bool(MODEL.search(head) and CONTEXT.search(text) and not NOISE.search(head))
+    return bool(is_single_ad(url) and MODEL.search(head) and CONTEXT.search(text) and not NOISE.search(head))
 
 # Brave Search API (get a key at https://brave.com/search/api/). One request per query.
 # 15 queries x 2 runs/day is about 930 requests/month: adding more may exceed the free credit.
