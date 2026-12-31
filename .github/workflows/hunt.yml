@@ -1,4 +1,4 @@
-name: Hunt for F24s
+name: Hunt for Farriers
 on:
   workflow_dispatch: {}      # triggered twice a day by cron-job.org, or by hand from the Actions tab
 permissions:
@@ -18,7 +18,7 @@ jobs:
       - run: |
           git config user.name "f24-bot"
           git config user.email "f24-bot@users.noreply.github.com"
-          git add docs/results.json
+          git add docs/results.json docs/history.json
           git diff --cached --quiet || git commit -m "Update results"
           git pull --rebase
           git push

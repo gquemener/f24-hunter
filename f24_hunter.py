@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Crawl the web and boat sites for Farrier/Corsair F24 and F27 trimarans; write docs/results.json."""
-import json, os, re, sys, time
+"""Crawl the web and boat sites for Farrier/Corsair trimarans, F22 to F32.
+
+Writes docs/results.json (listings) and docs/history.json (daily asking prices per model, in euros).
+"""
+import json, os, re, statistics, sys, time
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
@@ -8,18 +11,89 @@ import requests
 
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "results.json")
+HISTORY = os.path.join(os.path.dirname(OUT), "history.json")
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
            "Accept-Language": "en,fr;q=0.8,de;q=0.6"}
 DELAY = 1.5
 
-MODEL = re.compile(r"\b(?:corsair|farrier)\s*(?:marine\s*)?(?:f[\s\-]?)?(24|27)\b|\bf[\s\-]?(24|27)\b", re.I)
+# Corsair sold the same boats without the F ("Corsair 28"). Suffixes are variants: F-25C, F-31R, F-32SR...
+_NUM = r"(22|24|25|27|28|31|32)(?:[\s\-]?(?:SR|RX|AX|CC|UC|1D|R|C|A)|ft)?\b"
+MODEL = re.compile(rf"\b(?:corsair|farrier)[\s\-_]*(?:marine[\s\-_]*)?(?:f[\s\-]?)?{_NUM}|\bf[\s\-]?{_NUM}", re.I)
 CONTEXT = re.compile(r"corsair|farrier|trimaran|multihull|dragonfly", re.I)
-NOISE = re.compile(r"\b(f-?2[47][a-z]|fiat|ferrari|fokker|f-?2[47]\s*(gb|ram|hz))\b", re.I)
-PRICE = re.compile(r"(?:€|EUR|\$|£|USD|GBP)\s?[\d.,\s]{3,9}|[\d.,\s]{3,9}\s?(?:€|EUR|\$|£)")
+# Fighter jets, cars, Chris-Craft Corsair motorboats and Corsair computer parts share these names.
+NOISE = re.compile(r"\b(fiat|ferrari|fokker|bmw|raptor|lockheed|chris[\s\-]?craft|ddr\d?|monitor|keyboard|"
+                   r"\d+\s*(?:gb|hz|inch))\b", re.I)
 
 def model_of(text):
     m = MODEL.search(text)
     return "F" + (m.group(1) or m.group(2)) if m else ""
+
+# --- Prices -----------------------------------------------------------------
+_CUR = r"(?:US\s?\$|AU?\s?\$|CA?\s?\$|NZ\s?\$|€|\$|£|\b(?:EUR|USD|GBP|AUD|CAD|NZD|CHF|SEK|NOK|DKK)\b)"
+_AMOUNT = r"(?<![\d.,])(?:\d{1,3}(?:[ .,'\u00a0\u202f]\d{3})+|\d{4,6})(?:[.,]\d{2})?(?!\d)"
+PRICE = re.compile(rf"(?P<c1>{_CUR})\s?(?P<a1>{_AMOUNT})|(?P<a2>{_AMOUNT})\s?(?P<c2>{_CUR})(?!\s?\d)", re.I)
+PRICE_RANGE = (5_000, 400_000)  # anything else is a year, a deposit, a spare part or another boat
+# Both are 1980s-2000s boats asking about 15,000 to 45,000 euros. Above this, the search snippet most likely
+# quoted another boat, and with so few ads one such price ruins the chart. The ad itself stays listed.
+CHART_MAX_EUR = {"F24": 60_000, "F27": 80_000}
+DOLLAR = {"Australia": "AUD", "Canada": "CAD", "New Zealand": "NZD"}
+
+def parse_price(text, country=""):
+    """Return (text, amount, currency) for the first plausible boat price, or None."""
+    for m in PRICE.finditer(text or ""):
+        raw = m.group("a1") or m.group("a2")
+        amount = int(re.sub(r"\D", "", re.sub(r"[.,]\d{2}$", "", raw)))
+        if not PRICE_RANGE[0] <= amount <= PRICE_RANGE[1]:
+            continue
+        c = re.sub(r"\s", "", m.group("c1") or m.group("c2")).upper()
+        cur = {"€": "EUR", "£": "GBP", "$": DOLLAR.get(country, "USD"), "US$": "USD", "A$": "AUD", "AU$": "AUD",
+               "C$": "CAD", "CA$": "CAD", "NZ$": "NZD"}.get(c, c)
+        return m.group(0).strip(), amount, cur
+    return None
+
+def page_price(html):
+    """Price from the page's structured data, only if the page is about a single price."""
+    amounts = set(re.findall(r'"price"\s*:\s*"?(\d[\d.,]*)', html)) \
+        | set(re.findall(r'<meta[^>]+(?:product|og):price:amount"[^>]+content="(\d[\d.,]*)"', html, re.I))
+    curs = set(re.findall(r'"priceCurrency"\s*:\s*"([A-Z]{3})"', html)) \
+        | set(re.findall(r'<meta[^>]+(?:product|og):price:currency"[^>]+content="([A-Z]{3})"', html, re.I))
+    found = {p[1:] for a in amounts for c in curs if (p := parse_price(f"{c} {a}"))}
+    if len(curs) != 1 or len(found) != 1:
+        return ""
+    amount, cur = found.pop()
+    return f"{cur} {amount:,}"
+
+def is_single_ad(url):
+    """False for search and category pages: the price quoted there belongs to an arbitrary boat."""
+    u = urlparse(url)
+    if re.search(r"/(?:make|type|class|model)-", u.path) or re.search(r"\b(?:make|model|keyword|websearch|view_records)=", u.query):
+        return False
+    return bool(re.search(r"\d{3}", u.path) or re.search(r"\bid=\d{2,}", u.query, re.I))
+
+def fetch_rates(fallback):
+    """Units of each currency per euro (European Central Bank rates, no key needed)."""
+    try:
+        r = requests.get("https://api.frankfurter.dev/v1/latest", params={"base": "EUR"}, timeout=15)
+        r.raise_for_status()
+        return {**r.json()["rates"], "EUR": 1.0}
+    except (requests.RequestException, ValueError, KeyError) as e:
+        print(f"  ! exchange rates: {e.__class__.__name__}, using the last known ones", file=sys.stderr)
+        return {**fallback, "EUR": 1.0}
+
+def to_eur(item, rates):
+    p = parse_price(item.get("price"), item.get("country", ""))
+    return round(p[1] / rates[p[2]]) if p and rates.get(p[2]) else None
+
+def daily_prices(items, day):
+    """One row per model: median, lowest and highest asking price of the ads live that day."""
+    by_model = {}
+    for i in items:
+        eur = i.get("price_eur")
+        if eur and i.get("model") and is_single_ad(i["url"]) and eur <= CHART_MAX_EUR.get(i["model"], eur):
+            # the same boat is often advertised on several sites at the same price
+            by_model.setdefault(i["model"], set()).add(eur)
+    return [{"date": day, "model": m, "n": len(v), "median": round(statistics.median(v)), "min": min(v), "max": max(v)}
+            for m, v in sorted(by_model.items())]
 
 def is_match(title, url, text):
     # The model must be in the title or the URL: search snippets often quote a sidebar or a
@@ -28,24 +102,20 @@ def is_match(title, url, text):
     return bool(MODEL.search(head) and CONTEXT.search(text) and not NOISE.search(head))
 
 # Brave Search API (get a key at https://brave.com/search/api/). One request per query.
-# 14 queries x 2 runs/day is about 840 requests/month.
+# 15 queries x 2 runs/day is about 930 requests/month: adding more may exceed the free credit.
 BRAVE_KEY = os.environ.get("BRAVE_API_KEY", "")
-QUERIES = [
-    "Farrier Corsair F24 trimaran for sale",
-    "Corsair F24 trimaran à vendre",
-    "Corsair F24 Trimaran zu verkaufen",
-    "Farrier Corsair F27 trimaran for sale",
-    "Corsair F27 trimaran à vendre",
-    "Corsair F27 Trimaran zu verkaufen",
+MODELS = ["F22", "F24", "F25", "F27", "F28", "F31", "F32"]
+_ANY = "(" + " OR ".join(MODELS) + ")"
+QUERIES = [f"Farrier Corsair {m} trimaran for sale" for m in MODELS] + [
+    f"trimaran Corsair Farrier {_ANY} à vendre",
+    f"Corsair Farrier {_ANY} Trimaran zu verkaufen",
     # site: queries reach marketplaces that block our crawler, Leboncoin included
-    "corsair (f24 OR f27) trimaran site:leboncoin.fr",
-    "corsair (f24 OR f27) site:boat24.com",
-    "corsair (f24 OR f27) site:yachtworld.com",
-    "corsair (f24 OR f27) site:apolloduck.com",
-    "corsair (f24 OR f27) site:boatshop24.com",
-    "corsair (f24 OR f27) trimaran site:ebay.com",
-    "corsair (f24 OR f27) trimaran site:ebay.fr",
-    "corsair (f24 OR f27) trimaran site:ebay.co.uk",
+    f"corsair {_ANY} trimaran site:leboncoin.fr",
+    f"corsair {_ANY} site:boat24.com",
+    f"corsair {_ANY} site:yachtworld.com",
+    f"corsair {_ANY} site:apolloduck.com",
+    f"corsair {_ANY} site:boatshop24.com",
+    f"corsair {_ANY} trimaran (site:ebay.com OR site:ebay.fr OR site:ebay.co.uk)",
 ]
 
 # --- Version (MK1 / MK2) and country detection -----------------------------
@@ -183,9 +253,9 @@ def search(q):
             desc = re.sub(r"<[^>]+>", "", res.get("description", ""))
             url = res.get("url", "")
             if is_match(title, url, f"{title} {desc} {url}"):
-                m = PRICE.search(desc)
+                p = parse_price(desc, country_in(f"{title} {desc}"))
                 yield (urlparse(url).netloc.removeprefix("www."), title, url,
-                       m.group(0).strip() if m else "", f"{title}. {desc}")
+                       p[0] if p else "", f"{title}. {desc}")
     except (requests.RequestException, ValueError) as e:
         print(f"  ! {e.__class__.__name__}", file=sys.stderr)
 
@@ -198,6 +268,13 @@ def main():
     items = {i["url"]: i for i in data["items"] if is_match(i["title"], i["url"], f"{i['title']} {i['url']} corsair")}
     for i in items.values():
         i.setdefault("notified", True)  # already announced by an earlier run
+        i["model"] = model_of(f"{i['title']} {i['url']}")
+        p = parse_price(i.get("price"))
+        i["price"] = p[0] if p else ""  # earlier versions stored things like "27 $" or "1990 $"
+    try:
+        history = json.load(open(HISTORY, encoding="utf-8"))
+    except (OSError, ValueError):
+        history = {"rates": {}, "days": []}
     now_dt = datetime.now(timezone.utc)
     now = now_dt.isoformat(timespec="seconds")
 
@@ -209,7 +286,7 @@ def main():
                 it = items[link] = dict(url=link, title=title, source=source, price=price, first_seen=now, last_seen=now)
             it["last_seen"] = now
             it["model"] = model_of(f"{title} {link}")
-            if price:
+            if price and it.get("price_basis") != "page":
                 it["price"] = price
             mk = detect_mk(text)
             if mk:
@@ -240,6 +317,9 @@ def main():
         print(f"  {it['status']:<10} {it['status_reason']:<35} {it['url']}")
         if it["status"] == "unverified" and before == "ok":
             it["status"] = "ok"  # a block or timeout does not undo an earlier successful check
+        pp = page_price(html)
+        if pp:
+            it["price"], it["price_basis"] = pp, "page"
         if html and (not it.get("country") or it.get("country_basis") == "domain"):
             pc = page_country(html)
             if pc:
@@ -253,7 +333,16 @@ def main():
     for i in new:
         i["notified"] = True
 
+    rates = fetch_rates(history["rates"])
+    for i in items.values():
+        i["price_eur"] = to_eur(i, rates)
+    # An ad we cannot open only counts while searches still return it.
+    fresh = lambda i: i["status"] == "ok" or (now_dt - datetime.fromisoformat(i["last_seen"])).days < 14
+    day = now[:10]
+    days = [d for d in history["days"] if d["date"] != day] + daily_prices([i for i in items.values() if live(i) and fresh(i)], day)
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump({"rates": rates, "days": days}, open(HISTORY, "w", encoding="utf-8"), indent=1)
     json.dump({"updated": now, "items": sorted(items.values(), key=lambda i: i["first_seen"], reverse=True)},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     counts = {s: sum(i.get("status") == s for i in items.values()) for s in ("ok", "unverified", "sold", "dead")}
@@ -263,7 +352,7 @@ def main():
                          f"{' (unverified)' if i['status'] == 'unverified' else ''}\n{i['url']}" for i in new)
         try:
             requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=body.encode(),
-                          headers={"Title": f"{len(new)} new Corsair listing(s)"}, timeout=15)
+                          headers={"Title": f"{len(new)} new Farrier/Corsair listing(s)"}, timeout=15)
         except requests.RequestException:
             pass
 
