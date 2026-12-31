@@ -253,7 +253,9 @@ def search(q):
             desc = re.sub(r"<[^>]+>", "", res.get("description", ""))
             url = res.get("url", "")
             if is_match(title, url, f"{title} {desc} {url}"):
-                p = parse_price(desc, country_in(f"{title} {desc}"))
+                # the title is about this boat, the description may quote others
+                where = country_in(f"{title} {desc}")
+                p = parse_price(title, where) or parse_price(desc, where)
                 yield (urlparse(url).netloc.removeprefix("www."), title, url,
                        p[0] if p else "", f"{title}. {desc}")
     except (requests.RequestException, ValueError) as e:
@@ -269,7 +271,7 @@ def main():
     for i in items.values():
         i.setdefault("notified", True)  # already announced by an earlier run
         i["model"] = model_of(f"{i['title']} {i['url']}")
-        p = parse_price(i.get("price"))
+        p = (i.get("price_basis") != "page" and parse_price(i["title"])) or parse_price(i.get("price"))
         i["price"] = p[0] if p else ""  # earlier versions stored things like "27 $" or "1990 $"
     try:
         history = json.load(open(HISTORY, encoding="utf-8"))
