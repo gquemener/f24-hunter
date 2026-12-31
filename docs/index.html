@@ -114,7 +114,8 @@ function render() {
   const updated = new Date(data.updated);
   for (const i of items) {
     const li = document.createElement("li");
-    if (updated - new Date(i.last_seen) > 2 * DAY) li.className = "stale";
+    const stale = updated - new Date(i.last_seen) > 2 * DAY;
+    if (stale) li.className = "stale";
     const p = document.createElement("div");
     p.className = "price" + (i.price ? "" : " none"); p.textContent = i.price || "no price";
     if (i.price_eur && !/€|EUR/.test(i.price)) { const e = document.createElement("span"); e.className = "eur"; e.textContent = "≈ " + eur(i.price_eur); p.append(e); }
@@ -130,6 +131,11 @@ function render() {
       g.title = i.status_reason || (gone(i) ? "" : "Not checked yet");
       if (!gone(i)) g.title += " (this site blocks automated checks, open it to confirm)";
       t.append(g);
+    }
+    if (stale && !gone(i)) {
+      const o = document.createElement("span"); o.className = "tag"; o.textContent = "not in recent searches";
+      o.title = "Last found " + ago(i.last_seen) + ". The ad may still be online, open it to check.";
+      t.append(o);
     }
     if (!gone(i) && Date.now() - new Date(i.first_seen) < 3 * DAY) {
       const b = document.createElement("span"); b.className = "badge"; b.textContent = "New"; t.append(b);
