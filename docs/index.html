@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Farrier watch</title>
+<title>Folding trimaran watch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Semi+Condensed:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e8eeed;--surface:#f6f9f8;--ink:#12272c;--muted:#5a6f73;--line:#c5d3d2;--accent:#1f6f78;--new:#d6402b;--F22:#257de0;--F24:#f47230;--F25:#00b894;--F27:#f2a600;--F28:#ee7fac;--F31:#008a17;--F32:#6a4ce2;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1b1f;--surface:#15272c;--ink:#e3eeed;--muted:#8fa6a9;--line:#27403f;--accent:#5fb6bf;--new:#ff7a5f;--F22:#338ced;--F24:#e76624;--F25:#00a888;--F27:#d28e05;--F28:#e24d8b;--F31:#0aac23;--F32:#9887ef;color-scheme:dark}}
+:root{--bg:#e8eeed;--surface:#f6f9f8;--ink:#12272c;--muted:#5a6f73;--line:#c5d3d2;--accent:#1f6f78;--new:#d6402b;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--c6:#008a17;--c7:#6a4ce2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1b1f;--surface:#15272c;--ink:#e3eeed;--muted:#8fa6a9;--line:#27403f;--accent:#5fb6bf;--new:#ff7a5f;--c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--c6:#0aac23;--c7:#9887ef;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
 main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
@@ -55,10 +55,10 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
 </head>
 <body>
 <main>
-  <h1>Farrier watch</h1>
+  <h1>Folding trimaran watch</h1>
   <p class="sub" id="sub">Loading…</p>
   <section class="chart" aria-labelledby="ch">
-    <h2 id="ch">Asking prices over time</h2>
+    <h2 id="ch">Asking prices over time: <span id="chb"></span></h2>
     <p>Median of the live ads with a known price, per model, in euros at the exchange rate of the day.</p>
     <div class="legend" id="legend"></div>
     <div id="plot"></div>
@@ -69,6 +69,7 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
   <div class="bar">
     <input id="q" type="search" placeholder="Filter by title or site" aria-label="Filter listings">
     <select id="src" aria-label="Source"><option value="">All sources</option></select>
+    <select id="brand" aria-label="Brand"><option value="">All brands</option></select>
     <select id="model" aria-label="Model"><option value="">All models</option></select>
     <select id="st" aria-label="Link status"><option value="">Live and unverified</option><option value="ok">Checked live only</option><option value="gone">Sold or dead</option></select>
     <select id="mk" aria-label="Version"><option value="">All versions</option><option value="MK1">MK1</option><option value="MK2">MK2</option><option value="?">Version unknown</option></select>
@@ -85,7 +86,17 @@ th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
 const $ = id => document.getElementById(id);
 let data = {items: [], updated: null};
 const DAY = 864e5;
-const MODELS = ["F22", "F24", "F25", "F27", "F28", "F31", "F32"];
+// Same model names as model_of() in f24_hunter.py. At most 7 per brand: one chart color each.
+const BRANDS = {
+  "Farrier / Corsair F22 to F32": ["F22", "F24", "F25", "F27", "F28", "F31", "F32"],
+  "Corsair 750 to 970": ["Corsair 750", "Corsair 760", "Corsair 880", "Corsair 970"],
+  "Dragonfly": ["Dragonfly 25", "Dragonfly 28", "Dragonfly 32", "Dragonfly 800", "Dragonfly 920", "Dragonfly 1000"],
+  "Astus": ["Astus 20.5", "Astus 22", "Astus 22.5", "Astus 24"],
+  "Tricat": ["Tricat 20", "Tricat 22", "Tricat 23.5", "Tricat 25", "Tricat 30"],
+};
+// The chart shows one brand at a time: the chosen one, or the first.
+const chartBrand = () => $("brand").value || Object.keys(BRANDS)[0];
+const color = m => `var(--c${Object.values(BRANDS).find(ms => ms.includes(m)).indexOf(m) + 1})`;
 const eur = v => "€" + Math.round(v).toLocaleString("en");
 const ago = iso => {
   const h = (Date.now() - new Date(iso)) / 36e5;
@@ -95,8 +106,8 @@ const ago = iso => {
 const gone = i => i.status === "sold" || i.status === "dead";
 const statusOk = (i, st) => st === "gone" ? gone(i) : st === "ok" ? i.status === "ok" : !gone(i);
 function render() {
-  const q = $("q").value.toLowerCase(), s = $("src").value, mode = $("sort").value, mk = $("mk").value, c = $("cty").value, md = $("model").value, st = $("st").value;
-  let items = data.items.filter(i => statusOk(i, st) && (!md || i.model === md) && (!s || i.source === s) && (!mk || (mk === "?" ? !i.mk : i.mk === mk)) && (!c || (c === "?" ? !i.country : i.country === c)) && (i.title + " " + i.source).toLowerCase().includes(q));
+  const q = $("q").value.toLowerCase(), s = $("src").value, mode = $("sort").value, mk = $("mk").value, c = $("cty").value, md = $("model").value, br = $("brand").value, st = $("st").value;
+  let items = data.items.filter(i => statusOk(i, st) && (!br || BRANDS[br].includes(i.model)) && (!md || i.model === md) && (!s || i.source === s) && (!mk || (mk === "?" ? !i.mk : i.mk === mk)) && (!c || (c === "?" ? !i.country : i.country === c)) && (i.title + " " + i.source).toLowerCase().includes(q));
   if (mode !== "new") {
     const dir = mode === "asc" ? 1 : -1;
     items.sort((a, b) => {
@@ -114,7 +125,7 @@ function render() {
   const updated = new Date(data.updated);
   for (const i of items) {
     const li = document.createElement("li");
-    const stale = updated - new Date(i.last_seen) > 2 * DAY;
+    const stale = updated - new Date(i.last_seen) > 3 * DAY;
     if (stale) li.className = "stale";
     const p = document.createElement("div");
     p.className = "price" + (i.price ? "" : " none"); p.textContent = i.price || "no price";
@@ -145,21 +156,28 @@ function render() {
     li.append(p, t, m); ul.append(li);
   }
 }
-for (const m of MODELS) { const o = document.createElement("option"); o.value = o.textContent = m; $("model").append(o); }
+for (const b in BRANDS) { const o = document.createElement("option"); o.value = o.textContent = b; $("brand").append(o); }
+function modelOptions() {
+  const br = $("brand").value, old = $("model").value, ms = br ? BRANDS[br] : Object.values(BRANDS).flat();
+  $("model").length = 1;
+  for (const m of ms) { const o = document.createElement("option"); o.value = o.textContent = m; $("model").append(o); }
+  $("model").value = ms.includes(old) ? old : "";
+}
+modelOptions();
 
 // --- Price chart: one line per model, each model keeps its color whatever is shown ---
-let days = [];
+let allDays = [], days = [];  // days: only the brand on the chart
 const el = (tag, attrs, text) => {
   const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
   if (text !== undefined) e.textContent = text;
   return e;
 };
-const key = m => { const k = document.createElement("span"); k.className = "key"; k.style.background = `var(--${m})`; return k; };
+const key = m => { const k = document.createElement("span"); k.className = "key"; k.style.background = color(m); return k; };
 const dayLabel = d => new Date(d).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
 function chart() {
   const plot = $("plot"); plot.textContent = "";
-  if (!days.length) { plot.textContent = "No prices recorded yet."; return; }
+  if (!days.length) { plot.textContent = "No prices recorded yet for this brand."; return; }
   const W = Math.max(280, plot.clientWidth), H = 280, L = 66, R = 42, T = 12, B = 28;
   const dates = [...new Set(days.map(d => d.date))].sort();
   const t0 = Date.parse(dates[0]), t1 = Date.parse(dates.at(-1));
@@ -180,20 +198,20 @@ function chart() {
       new Date(t).toLocaleDateString("en-GB", {day: "numeric", month: "short", ...(years && {year: "2-digit"}), timeZone: "UTC"})));
   }
   const ends = [];
-  for (const m of MODELS) {
+  for (const m of BRANDS[chartBrand()]) {
     const pts = days.filter(d => d.model === m).sort((a, b) => a.date < b.date ? -1 : 1);
     if (!pts.length) continue;
     svg.append(el("polyline", {points: pts.map(d => `${x(d.date)},${y(d.median)}`).join(" "), fill: "none",
-      stroke: `var(--${m})`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}));
+      stroke: color(m), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}));
     const e = pts.at(-1);
-    svg.append(el("circle", {cx: x(e.date), cy: y(e.median), r: 4, fill: `var(--${m})`, stroke: "var(--surface)", "stroke-width": 2}));
+    svg.append(el("circle", {cx: x(e.date), cy: y(e.median), r: 4, fill: color(m), stroke: "var(--surface)", "stroke-width": 2}));
     ends.push({m, x: x(e.date), y: y(e.median)});
   }
   // Skip an end label that would touch another one: the legend still names the line.
   const placed = [];
   for (const e of ends) {
     if (placed.some(o => Math.abs(o.y - e.y) < 14 && Math.abs(o.x - e.x) < 34)) continue;
-    placed.push(e); svg.append(el("text", {class: "end", x: e.x + 9, y: e.y + 4}, e.m));
+    placed.push(e); svg.append(el("text", {class: "end", x: e.x + 9, y: e.y + 4}, e.m.split(" ").at(-1)));
   }
   const cross = el("line", {y1: T, y2: H - B, stroke: "var(--muted)", visibility: "hidden"}); svg.append(cross);
   const tip = document.createElement("div"); tip.id = "tip"; tip.hidden = true;
@@ -227,9 +245,12 @@ function chart() {
   });
   plot.append(svg, tip);
 }
-fetch("history.json", {cache: "no-store"}).then(r => r.json()).then(h => {
-  days = h.days;
-  for (const m of MODELS.filter(m => days.some(d => d.model === m))) {
+function prices() {
+  const brand = chartBrand();
+  days = allDays.filter(d => BRANDS[brand].includes(d.model));
+  $("chb").textContent = brand;
+  $("legend").textContent = ""; $("rows").textContent = "";
+  for (const m of BRANDS[brand].filter(m => days.some(d => d.model === m))) {
     const k = document.createElement("span"); k.append(key(m), m); $("legend").append(k);
   }
   for (const d of [...days].reverse()) {
@@ -239,6 +260,10 @@ fetch("history.json", {cache: "no-store"}).then(r => r.json()).then(h => {
   }
   $("tbl").hidden = !days.length;
   chart();
+}
+fetch("history.json", {cache: "no-store"}).then(r => r.json()).then(h => {
+  allDays = h.days;
+  prices();
   let w = $("plot").clientWidth;
   new ResizeObserver(() => { if ($("plot").clientWidth !== w) { w = $("plot").clientWidth; chart(); } }).observe($("plot"));
 }).catch(() => { $("plot").textContent = "Could not load history.json."; });
@@ -252,7 +277,8 @@ fetch("results.json", {cache: "no-store"}).then(r => r.json()).then(d => {
     : "Waiting for the first crawl.";
   render();
 }).catch(() => { $("sub").textContent = "Could not load results.json."; });
-["q", "src", "sort", "mk", "cty", "model", "st"].forEach(id => $(id).addEventListener("input", render));
+$("brand").addEventListener("input", () => { modelOptions(); prices(); });
+["brand", "q", "src", "sort", "mk", "cty", "model", "st"].forEach(id => $(id).addEventListener("input", render));
 </script>
 </body>
 </html>

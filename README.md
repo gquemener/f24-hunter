@@ -1,6 +1,14 @@
-# Farrier watch
+# Folding trimaran watch
 
-Free, self-updating dashboard for Farrier / Corsair listings from F22 to F32 (F22, F24, F25, F27, F28, F31, F32), with a chart of asking prices in euros over time. Every link is checked before it is listed: sold or dead ads are hidden, and ads on sites that block automated checks (YachtWorld, Boat24, Leboncoin, Apollo Duck...) are tagged "unverified".
+Free, self-updating dashboard for folding trimaran listings, with a chart of asking prices in euros over time, one brand at a time:
+
+- Farrier / Corsair F22, F24, F25, F27, F28, F31, F32
+- Corsair 750, 760, 880, 970
+- Dragonfly 25, 28, 32, 800, 920, 1000
+- Astus 20.5, 22, 22.5, 24
+- Tricat 20, 22, 23.5, 25, 30
+
+Listings come from Brave searches and from sites read directly: Scanboat, Yachting Address, HISWA and Jongh Nautic. Every link is checked before it is listed: sold or dead ads are hidden, and ads on sites that block automated checks (YachtWorld, Boat24, Leboncoin, Apollo Duck...) are tagged "unverified".
 
 1. Create a GitHub repo and push these files.
 2. Settings > Pages > Deploy from branch > `main`, folder `/docs`.
@@ -9,7 +17,7 @@ Free, self-updating dashboard for Farrier / Corsair listings from F22 to F32 (F2
 5. Optional phone alerts: install ntfy, pick a private topic name, add it as repo secret `NTFY_TOPIC`.
 
 Dashboard: https://YOUR-USER.github.io/YOUR-REPO/
-Cost: free (public repo). Edit `QUERIES` in `f24_hunter.py` to add sites or languages.
+Cost: free (public repo). Edit `ROTATING` (Brave searches) or `PAGES` (sites read directly) in `f24_hunter.py` to add sites or languages. Each run makes 15 Brave searches: the Farrier ones every time, the others in turn. The first time a search or page is read, its ads are listed without a phone alert.
 
 ## Scheduling
 

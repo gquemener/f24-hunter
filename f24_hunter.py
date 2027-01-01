@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Crawl the web and boat sites for Farrier/Corsair trimarans, F22 to F32.
+"""Crawl the web and boat sites for folding trimarans: Farrier/Corsair, Dragonfly, Astus and Tricat.
 
 Writes docs/results.json (listings) and docs/history.json (daily asking prices per model, in euros).
 """
-import json, os, re, statistics, sys, time
+import html as htmllib, json, os, re, statistics, sys, time
 from datetime import datetime, timezone
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import requests
 
@@ -17,16 +17,35 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KH
 DELAY = 1.5
 
 # Corsair sold the same boats without the F ("Corsair 28"). Suffixes are variants: F-25C, F-31R, F-32SR...
-_NUM = r"(22|24|25|27|28|31|32)(?:[\s\-]?(?:SR|RX|AX|CC|UC|1D|R|C|A)|ft)?\b"
-MODEL = re.compile(rf"\b(?:corsair|farrier)[\s\-_]*(?:marine[\s\-_]*)?(?:f[\s\-]?)?{_NUM}|\bf[\s\-]?{_NUM}", re.I)
-CONTEXT = re.compile(r"corsair|farrier|trimaran|multihull|dragonfly", re.I)
+_SUF = r"(?:[\s\-]?(?:SR|RX|AX|CC|UC|1D|R|C|A)|ft)?\b"
+_F = "22|24|25|27|28|31|32"
+_END = r"(?![.,]?\d)\b"  # "Astus 22" must not match "Astus 22.1"
+MODEL = re.compile("|".join([
+    rf"\b(?:corsair|farrier)[\s\-_]*(?:marine[\s\-_]*)?(?:f[\s\-]?)?(?P<f1>{_F}){_SUF}",
+    rf"\bf[\s\-]?(?P<f2>{_F}){_SUF}",
+    # Corsair's later boats: Sprint 750, Dash 750, C760, Cruze 970...
+    rf"\b(?:corsair[\s\-_]*(?:marine[\s\-_]*)?(?:(?:sprint|dash|cruze)[\s\-_]*|c[\s\-]?)?|(?:sprint|dash|cruze)[\s\-_]*)(?P<corsair>750|760|880|970)(?:XL)?{_END}",
+    rf"\b(?:dragonfly|quorning)[\s\-_]*(?:boats[\s\-_]*)?(?:df[\s\-_]*)?(?P<dragonfly>25|28|32|800|920|1000)(?:SW)?{_END}",
+    # Half sizes are written 22.5, 22,5, 22-5 (in URLs) or 225
+    rf"\bastus[\s\-_/]*(?:boats?[\s\-_/]*)?(?P<astus>20[.,\-]?5|22[.,\-]?5|22|24){_END}",
+    rf"\btricat[\s\-_/]*(?P<tricat>23[.,\-]?5|20|22|25|30){_END}",
+]), re.I)
+CONTEXT = re.compile(r"corsair|farrier|trimaran|multihull|dragonfly|quorning|astus|tricat", re.I)
 # Fighter jets, cars, Chris-Craft Corsair motorboats and Corsair computer parts share these names.
 NOISE = re.compile(r"\b(fiat|ferrari|fokker|bmw|raptor|lockheed|chris[\s\-]?craft|ddr\d?|monitor|keyboard|cables?|trampolines?|"
                    r"\d+\s*(?:gb|hz|inch))\b", re.I)
 
 def model_of(text):
+    """"F24", "Corsair 750", "Dragonfly 28", "Astus 22.5"... or "". docs/index.html lists the same names."""
     m = MODEL.search(text)
-    return "F" + (m.group(1) or m.group(2)) if m else ""
+    if not m:
+        return ""
+    kind, num = m.lastgroup, m.group(m.lastgroup)
+    if kind in ("f1", "f2"):
+        return "F" + num
+    if kind in ("astus", "tricat"):
+        num = re.sub(r"^(\d\d)[.,\-]?5$", r"\1.5", num)
+    return f"{kind.capitalize()} {num}"
 
 # --- Prices -----------------------------------------------------------------
 # No space in A$ or CA$: "F-25A $25,000" and "Ventura CA $54,900" are US dollars.
@@ -106,11 +125,16 @@ def is_match(title, url, text):
     return bool(is_single_ad(url) and MODEL.search(head) and CONTEXT.search(text) and not NOISE.search(head))
 
 # Brave Search API (get a key at https://brave.com/search/api/). One request per query.
-# 15 queries x 2 runs/day is about 930 requests/month: adding more may exceed the free credit.
+# 15 queries x 2 runs/day is about 930 requests/month: more may exceed the free credit. So EVERY_RUN queries
+# always run, and ROTATING ones share the remaining slots: with 23 of them, each runs every 3 runs or less.
 BRAVE_KEY = os.environ.get("BRAVE_API_KEY", "")
+QUERIES_PER_RUN = 15
 MODELS = ["F22", "F24", "F25", "F27", "F28", "F31", "F32"]
 _ANY = "(" + " OR ".join(MODELS) + ")"
-QUERIES = [f"Farrier Corsair {m} trimaran for sale" for m in MODELS] + [
+_OTHERS = '(Dragonfly OR Astus OR Tricat OR "Corsair 750" OR "Corsair 760" OR "Corsair 880" OR "Corsair 970")'
+_ALL = "(Corsair OR Farrier OR Dragonfly OR Astus OR Tricat)"
+EVERY_RUN = [f"Farrier Corsair {m} trimaran for sale" for m in MODELS]
+FARRIER_ROTATING = [
     f"trimaran Corsair Farrier {_ANY} à vendre",
     f"Corsair Farrier {_ANY} Trimaran zu verkaufen",
     # site: queries reach marketplaces that block our crawler, Leboncoin included
@@ -121,6 +145,36 @@ QUERIES = [f"Farrier Corsair {m} trimaran for sale" for m in MODELS] + [
     f"corsair {_ANY} site:boatshop24.com",
     f"corsair {_ANY} trimaran (site:ebay.com OR site:ebay.fr OR site:ebay.co.uk)",
 ]
+ROTATING = FARRIER_ROTATING + [
+    "Corsair (750 OR 760 OR 880 OR 970) trimaran for sale",
+    "Quorning Dragonfly (25 OR 28 OR 32 OR 800 OR 920 OR 1000) trimaran for sale",
+    "Astus (20.5 OR 22 OR 22.5 OR 24) trimaran occasion à vendre",
+    "Tricat (20 OR 22 OR 23.5 OR 25 OR 30) trimaran occasion à vendre",
+    f"{_OTHERS} trimaran site:leboncoin.fr",
+    f"{_OTHERS} trimaran site:boat24.com",
+    f"{_OTHERS} trimaran site:yachtworld.com",
+    f"{_OTHERS} trimaran site:apolloduck.com",
+    f"{_ALL} trimaran site:boats.com",
+    # its own search only works through an API that robots.txt forbids
+    f"{_ALL} trimaran site:yacht.de",
+    f"{_ALL} trimaran site:theyachtmarket.com",
+    f"{_ALL} trimaran site:yachtall.com",
+    f"{_ALL} trimaran (site:boatshed.com OR site:rightboat.com)",
+    f"{_ALL} trimaran (site:youboat.com OR site:annoncesbateau.com OR site:inautia.com)",
+    f"{_ALL} trimaran site:multihulls-4sale.com",
+]
+
+def pick_queries(offset):
+    """Queries for this run, and the offset to start from next time."""
+    n = min(QUERIES_PER_RUN - len(EVERY_RUN), len(ROTATING))
+    return (EVERY_RUN + [ROTATING[(offset + i) % len(ROTATING)] for i in range(n)], (offset + n) % len(ROTATING))
+
+# Sites we read directly, which costs no Brave credit. Their robots.txt allows these pages (checked 2027-01-01).
+_BRANDS = ["corsair", "farrier", "dragonfly", "astus", "tricat"]
+PAGES = [f"https://www.scanboat.com/en/boats?SearchCriteria.BoatModelText={b}" for b in _BRANDS] \
+    + [f"https://www.yachtingaddress.com/vente-bateaux?boat_name={b}" for b in _BRANDS] \
+    + [f"https://www.hiswa.nl/kopen/tweedehands-boten/{t}-kopen?query={b}" for t in ("zeilboot", "catamaran") for b in _BRANDS] \
+    + ["https://www.jongh-nautic.fr/p8-acheter.html"]  # the dealer's whole stock on one page
 
 # --- Version (MK1 / MK2) and country detection -----------------------------
 MK1 = re.compile(r"\bmk\.?\s*(?:i|1)\b|\bmark\s*(?:i|1)\b", re.I)
@@ -243,7 +297,34 @@ def page_country(html):
             return c
     return ""
 
+def page_ads(html, base):
+    """Ads linked from a listing page, in the same shape as search()."""
+    texts = {}
+    for href, inner in re.findall(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>(.*?)</a>', html, re.S | re.I):
+        # Keep the parts apart, or "Dragonfly 28" + "129 000 €" reads as 28,129,000
+        parts = [re.sub(r"\s+", " ", p).strip() for p in htmllib.unescape(re.sub(r"<[^>]+>", "\0", inner)).split("\0")]
+        texts.setdefault(urljoin(base, htmllib.unescape(href)), []).extend(p for p in parts if p)
+    for url, parts in texts.items():
+        title = next((p for p in parts if MODEL.search(p)), "")
+        text = " | ".join(parts).replace(" | €", " €")  # some sites put "160 000" and "€" in separate tags
+        if title and urlparse(url).netloc == urlparse(base).netloc and is_match(title, url, f"{text} {url}"):
+            p = parse_price(text, country_in(text))
+            yield urlparse(url).netloc.removeprefix("www."), title, url, p[0] if p else "", text
+
+def read_page(url):
+    """List of ads, or None if the page could not be read."""
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=20)
+    except requests.RequestException as e:
+        print(f"  ! {e.__class__.__name__}", file=sys.stderr)
+        return None
+    if r.status_code != 200:
+        print(f"  ! HTTP {r.status_code}", file=sys.stderr)
+        return None
+    return list(page_ads(r.text, r.url))
+
 def search(q):
+    """List of ads, or None if the search failed."""
     try:
         r = requests.get("https://api.search.brave.com/res/v1/web/search",
                          params={"q": q, "count": 20},
@@ -251,7 +332,8 @@ def search(q):
                          timeout=20)
         if r.status_code != 200:
             print(f"  ! {r.status_code} {r.text[:150]}", file=sys.stderr)
-            return
+            return None
+        found = []
         for res in r.json().get("web", {}).get("results", []):
             title = re.sub(r"<[^>]+>", "", res.get("title", ""))
             desc = re.sub(r"<[^>]+>", "", res.get("description", ""))
@@ -260,10 +342,12 @@ def search(q):
                 # the title is about this boat, the description may quote others
                 where = country_in(f"{title} {desc}")
                 p = parse_price(title, where) or parse_price(desc, where)
-                yield (urlparse(url).netloc.removeprefix("www."), title, url,
-                       p[0] if p else "", f"{title}. {desc}")
+                found.append((urlparse(url).netloc.removeprefix("www."), title, url,
+                              p[0] if p else "", f"{title}. {desc}"))
+        return found
     except (requests.RequestException, ValueError) as e:
         print(f"  ! {e.__class__.__name__}", file=sys.stderr)
+        return None
 
 def main():
     try:
@@ -284,12 +368,20 @@ def main():
     now_dt = datetime.now(timezone.utc)
     now = now_dt.isoformat(timespec="seconds")
 
-    def handle(results):
+    # The first time a query or page is read, its ads are recorded without an alert: they are not new, we
+    # just were not looking there. Before this was tracked, only the Farrier queries existed.
+    seeded = set(data.get("seeded", EVERY_RUN + FARRIER_ROTATING))
+
+    def handle(key, results):
+        if results is None:
+            return
         for source, title, link, price, text in results:
             link = link.split("#")[0]
             it = items.get(link)
             if it is None:
                 it = items[link] = dict(url=link, title=title, source=source, price=price, first_seen=now, last_seen=now)
+                if key not in seeded:
+                    it["notified"] = True
             it["last_seen"] = now
             it["model"] = model_of(f"{title} {link}")
             if price and it.get("price_basis") != "page":
@@ -301,10 +393,15 @@ def main():
             if country:
                 it["country"], it["country_basis"] = country, "text"
 
+        seeded.add(key)
+
     if not BRAVE_KEY:
         sys.exit("Set the BRAVE_API_KEY environment variable (repo secret on GitHub).")
-    for q in QUERIES:
-        print("Search:", q); handle(search(q)); time.sleep(DELAY)
+    queries, next_query = pick_queries(data.get("next_query", 0))
+    for q in queries:
+        print("Search:", q); handle(q, search(q)); time.sleep(DELAY)
+    for url in PAGES:
+        print("Page:", url); handle(url, read_page(url)); time.sleep(DELAY)
 
     # Check links before listing them. Sold and dead listings are final; the rest are re-checked.
     def due(it):
@@ -349,7 +446,8 @@ def main():
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({"rates": rates, "days": days}, open(HISTORY, "w", encoding="utf-8"), indent=1)
-    json.dump({"updated": now, "items": sorted(items.values(), key=lambda i: i["first_seen"], reverse=True)},
+    json.dump({"updated": now, "next_query": next_query, "seeded": sorted(seeded & {*EVERY_RUN, *ROTATING, *PAGES}),
+               "items": sorted(items.values(), key=lambda i: i["first_seen"], reverse=True)},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     counts = {s: sum(i.get("status") == s for i in items.values()) for s in ("ok", "unverified", "sold", "dead")}
     print(f"{len(new)} new, {len(items)} total, {counts}")
@@ -358,7 +456,7 @@ def main():
                          f"{' (unverified)' if i['status'] == 'unverified' else ''}\n{i['url']}" for i in new)
         try:
             requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=body.encode(),
-                          headers={"Title": f"{len(new)} new Farrier/Corsair listing(s)"}, timeout=15)
+                          headers={"Title": f"{len(new)} new trimaran listing(s)"}, timeout=15)
         except requests.RequestException:
             pass
 
