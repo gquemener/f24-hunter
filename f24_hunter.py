@@ -316,10 +316,10 @@ def read_page(url):
     try:
         r = requests.get(url, headers=HEADERS, timeout=20)
     except requests.RequestException as e:
-        print(f"  ! {e.__class__.__name__}", file=sys.stderr)
+        print(f"    ! {e.__class__.__name__}")
         return None
     if r.status_code != 200:
-        print(f"  ! HTTP {r.status_code}", file=sys.stderr)
+        print(f"    ! HTTP {r.status_code}")
         return None
     return list(page_ads(r.text, r.url))
 
@@ -331,7 +331,7 @@ def search(q):
                          headers={"Accept": "application/json", "X-Subscription-Token": BRAVE_KEY},
                          timeout=20)
         if r.status_code != 200:
-            print(f"  ! {r.status_code} {r.text[:150]}", file=sys.stderr)
+            print(f"    ! {r.status_code} {r.text[:150]}")
             return None
         found = []
         for res in r.json().get("web", {}).get("results", []):
@@ -346,10 +346,18 @@ def search(q):
                               p[0] if p else "", f"{title}. {desc}"))
         return found
     except (requests.RequestException, ValueError) as e:
-        print(f"  ! {e.__class__.__name__}", file=sys.stderr)
+        print(f"    ! {e.__class__.__name__}")
         return None
 
 def main():
+    # Show each line as it happens: output is buffered when it goes to a file or to GitHub Actions.
+    sys.stdout.reconfigure(line_buffering=True)
+    started = time.monotonic()
+
+    def step(text):
+        s = int(time.monotonic() - started)
+        print(f"[{s // 60:02}:{s % 60:02}] {text}")
+
     try:
         data = json.load(open(OUT, encoding="utf-8"))
     except (OSError, ValueError):
@@ -374,7 +382,9 @@ def main():
 
     def handle(key, results):
         if results is None:
+            print("    failed, see the error above")
             return
+        before = len(items)
         for source, title, link, price, text in results:
             link = link.split("#")[0]
             it = items.get(link)
@@ -393,15 +403,20 @@ def main():
             if country:
                 it["country"], it["country_basis"] = country, "text"
 
+        silent = "" if key in seeded else " (first read, no alert)"
+        print(f"    {len(results)} ad(s), {len(items) - before} not seen before{silent}")
+        for url in list(items)[before:]:
+            print(f"    + {items[url]['model']:<14} {items[url]['price'] or 'no price':<14} {url}")
         seeded.add(key)
 
     if not BRAVE_KEY:
         sys.exit("Set the BRAVE_API_KEY environment variable (repo secret on GitHub).")
     queries, next_query = pick_queries(data.get("next_query", 0))
-    for q in queries:
-        print("Search:", q); handle(q, search(q)); time.sleep(DELAY)
-    for url in PAGES:
-        print("Page:", url); handle(url, read_page(url)); time.sleep(DELAY)
+    step(f"{len(items)} known listing(s), {len(queries)} searches, {len(PAGES)} pages")
+    for n, q in enumerate(queries, 1):
+        step(f"Search {n}/{len(queries)}: {q}"); handle(q, search(q)); time.sleep(DELAY)
+    for n, url in enumerate(PAGES, 1):
+        step(f"Page {n}/{len(PAGES)}: {url}"); handle(url, read_page(url)); time.sleep(DELAY)
 
     # Check links before listing them. Sold and dead listings are final; the rest are re-checked.
     def due(it):
@@ -411,13 +426,13 @@ def main():
         return not last or it.get("status") == "unverified" or \
             (now_dt - datetime.fromisoformat(last)).total_seconds() > CHECK_EVERY
     todo = sorted((i for i in items.values() if due(i)), key=lambda i: i.get("checked", ""))[:MAX_CHECKS]
-    print(f"Checking {len(todo)} link(s)")
-    for it in todo:
+    step(f"Checking {len(todo)} link(s)")
+    for n, it in enumerate(todo, 1):
         it.setdefault("model", model_of(f"{it['title']} {it['url']}"))
         before = it.get("status")
         it["status"], it["status_reason"], html = check(it["url"], it["model"])
         it["checked"] = now
-        print(f"  {it['status']:<10} {it['status_reason']:<35} {it['url']}")
+        step(f"Link {n}/{len(todo)}: {it['status']:<10} {it['status_reason']:<35} {it['url']}")
         if it["status"] == "unverified" and before == "ok":
             it["status"] = "ok"  # a block or timeout does not undo an earlier successful check
         pp = page_price(html)
@@ -450,7 +465,7 @@ def main():
                "items": sorted(items.values(), key=lambda i: i["first_seen"], reverse=True)},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     counts = {s: sum(i.get("status") == s for i in items.values()) for s in ("ok", "unverified", "sold", "dead")}
-    print(f"{len(new)} new, {len(items)} total, {counts}")
+    step(f"Done: {len(new)} new, {len(items)} total, {counts}")
     if new and NTFY_TOPIC:
         body = "\n".join(f"[{i['source']}] {i['title']} {i.get('model', '')} {i.get('mk', '')} {i.get('country', '')} {i['price']}"
                          f"{' (unverified)' if i['status'] == 'unverified' else ''}\n{i['url']}" for i in new)
