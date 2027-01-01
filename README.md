@@ -1,6 +1,6 @@
 # Folding trimaran watch
 
-Free, self-updating dashboard for folding trimaran listings, with a chart of asking prices in euros over time, one brand at a time:
+Free, self-updating dashboard for folding trimaran listings, with a chart of asking prices in euros over time for every model (choose a brand to zoom in):
 
 - Farrier / Corsair F22, F24, F25, F27, F28, F31, F32
 - Corsair 750, 760, 880, 970

@@ -94,9 +94,10 @@ const BRANDS = {
   "Astus": ["Astus 20.5", "Astus 22", "Astus 22.5", "Astus 24"],
   "Tricat": ["Tricat 20", "Tricat 22", "Tricat 23.5", "Tricat 25", "Tricat 30"],
 };
-// The chart shows one brand at a time: the chosen one, or the first.
-const chartBrand = () => $("brand").value || Object.keys(BRANDS)[0];
-const color = m => `var(--c${Object.values(BRANDS).find(ms => ms.includes(m)).indexOf(m) + 1})`;
+// The chart shows every model with one color per brand or, once a brand is chosen, its models with one color each.
+const brandOf = m => Object.keys(BRANDS).find(b => BRANDS[b].includes(m));
+const chartModels = () => $("brand").value ? BRANDS[$("brand").value] : Object.values(BRANDS).flat();
+const color = m => `var(--c${($("brand").value ? BRANDS[brandOf(m)].indexOf(m) : Object.keys(BRANDS).indexOf(brandOf(m))) + 1})`;
 const eur = v => "€" + Math.round(v).toLocaleString("en");
 const ago = iso => {
   const h = (Date.now() - new Date(iso)) / 36e5;
@@ -166,7 +167,7 @@ function modelOptions() {
 modelOptions();
 
 // --- Price chart: one line per model, each model keeps its color whatever is shown ---
-let allDays = [], days = [];  // days: only the brand on the chart
+let allDays = [], days = [];  // days: only the models on the chart
 const el = (tag, attrs, text) => {
   const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -177,8 +178,8 @@ const key = m => { const k = document.createElement("span"); k.className = "key"
 const dayLabel = d => new Date(d).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
 function chart() {
   const plot = $("plot"); plot.textContent = "";
-  if (!days.length) { plot.textContent = "No prices recorded yet for this brand."; return; }
-  const W = Math.max(280, plot.clientWidth), H = 280, L = 66, R = 42, T = 12, B = 28;
+  if (!days.length) { plot.textContent = "No prices recorded yet."; return; }
+  const W = Math.max(280, plot.clientWidth), H = 280, L = 66, R = $("brand").value ? 42 : 96, T = 12, B = 28;
   const dates = [...new Set(days.map(d => d.date))].sort();
   const t0 = Date.parse(dates[0]), t1 = Date.parse(dates.at(-1));
   const x = d => t1 === t0 ? (L + W - R) / 2 : L + (Date.parse(d) - t0) / (t1 - t0) * (W - L - R);
@@ -198,7 +199,7 @@ function chart() {
       new Date(t).toLocaleDateString("en-GB", {day: "numeric", month: "short", ...(years && {year: "2-digit"}), timeZone: "UTC"})));
   }
   const ends = [];
-  for (const m of BRANDS[chartBrand()]) {
+  for (const m of chartModels()) {
     const pts = days.filter(d => d.model === m).sort((a, b) => a.date < b.date ? -1 : 1);
     if (!pts.length) continue;
     svg.append(el("polyline", {points: pts.map(d => `${x(d.date)},${y(d.median)}`).join(" "), fill: "none",
@@ -210,8 +211,8 @@ function chart() {
   // Skip an end label that would touch another one: the legend still names the line.
   const placed = [];
   for (const e of ends) {
-    if (placed.some(o => Math.abs(o.y - e.y) < 14 && Math.abs(o.x - e.x) < 34)) continue;
-    placed.push(e); svg.append(el("text", {class: "end", x: e.x + 9, y: e.y + 4}, e.m.split(" ").at(-1)));
+    if (placed.some(o => Math.abs(o.y - e.y) < 14 && Math.abs(o.x - e.x) < R - 8)) continue;
+    placed.push(e); svg.append(el("text", {class: "end", x: e.x + 9, y: e.y + 4}, $("brand").value ? e.m.split(" ").at(-1) : e.m));
   }
   const cross = el("line", {y1: T, y2: H - B, stroke: "var(--muted)", visibility: "hidden"}); svg.append(cross);
   const tip = document.createElement("div"); tip.id = "tip"; tip.hidden = true;
@@ -246,12 +247,14 @@ function chart() {
   plot.append(svg, tip);
 }
 function prices() {
-  const brand = chartBrand();
-  days = allDays.filter(d => BRANDS[brand].includes(d.model));
-  $("chb").textContent = brand;
+  const brand = $("brand").value, models = chartModels();
+  days = allDays.filter(d => models.includes(d.model));
+  $("chb").textContent = brand || "all brands";
   $("legend").textContent = ""; $("rows").textContent = "";
-  for (const m of BRANDS[brand].filter(m => days.some(d => d.model === m))) {
-    const k = document.createElement("span"); k.append(key(m), m); $("legend").append(k);
+  const shown = models.filter(m => days.some(d => d.model === m));
+  const names = brand ? shown.map(m => [m, m]) : [...new Map(shown.map(m => [brandOf(m), m]))];
+  for (const [name, m] of names) {
+    const k = document.createElement("span"); k.append(key(m), name); $("legend").append(k);
   }
   for (const d of [...days].reverse()) {
     const tr = document.createElement("tr");
