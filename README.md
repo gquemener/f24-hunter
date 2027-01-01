@@ -12,7 +12,7 @@ Listings come from Brave searches and from sites read directly: Scanboat, Yachti
 
 1. Create a GitHub repo and push these files.
 2. Settings > Pages > Deploy from branch > `main`, folder `/docs`.
-3. Actions tab > "Hunt for Farriers" > Run workflow, to test it by hand. For automatic runs, see "Scheduling" below.
+3. Actions tab > "Hunt for foldable trimarans" > Run workflow, to test it by hand. For automatic runs, see "Scheduling" below.
 4. Get a Brave Search API key (https://brave.com/search/api/, monthly free credit, card required) and add it as repo secret `BRAVE_API_KEY`.
 5. Optional phone alerts: install ntfy, pick a private topic name, add it as repo secret `NTFY_TOPIC`.
 
