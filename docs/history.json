@@ -410,6 +410,54 @@
   },
   {
    "date": "2027-01-01",
+   "model": "Corsair 970",
+   "n": 2,
+   "median": 180000,
+   "min": 175000,
+   "max": 185000
+  },
+  {
+   "date": "2027-01-01",
+   "model": "Dragonfly 1000",
+   "n": 1,
+   "median": 80000,
+   "min": 80000,
+   "max": 80000
+  },
+  {
+   "date": "2027-01-01",
+   "model": "Dragonfly 25",
+   "n": 1,
+   "median": 16100,
+   "min": 16100,
+   "max": 16100
+  },
+  {
+   "date": "2027-01-01",
+   "model": "Dragonfly 28",
+   "n": 2,
+   "median": 124000,
+   "min": 119000,
+   "max": 129000
+  },
+  {
+   "date": "2027-01-01",
+   "model": "Dragonfly 32",
+   "n": 2,
+   "median": 197000,
+   "min": 139000,
+   "max": 255000
+  },
+  {
+   "date": "2027-01-01",
+   "model": "Dragonfly 920",
+   "n": 3,
+   "median": 75000,
+   "min": 65000,
+   "max": 94050
+  },
+  {
+   "date": "2027-01-01",
    "model": "F24",
    "n": 3,
    "median": 31173,
