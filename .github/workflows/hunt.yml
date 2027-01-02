@@ -11,16 +11,25 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests
-      - run: python f24_hunter.py
+      - id: hunt
+        run: python f24_hunter.py
         env:
           BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           MAX_EU_EUR: ${{ secrets.MAX_EU_EUR }}
           MAX_IMPORT_GBP: ${{ secrets.MAX_IMPORT_GBP }}
-      - run: |
+      - if: success() || steps.hunt.outcome == 'failure' # the script saves what it found before reporting a failure
+        run: |
           git config user.name "f24-bot"
           git config user.email "f24-bot@users.noreply.github.com"
           git add docs/results.json docs/history.json
           git diff --cached --quiet || git commit -m "Update results"
           git pull --rebase
           git push
+      - name: Ping healthchecks.io
+        if: always()
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+          SUFFIX: ${{ job.status != 'success' && '/fail' || '' }}
+        run: |
+          [ -z "$HEALTHCHECK_URL" ] || curl -fsS -m 10 --retry 5 -o /dev/null "$HEALTHCHECK_URL$SUFFIX" || echo "Ping not sent"

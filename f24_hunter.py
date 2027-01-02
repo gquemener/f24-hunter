@@ -478,8 +478,13 @@ def main():
         sys.exit("Set the BRAVE_API_KEY environment variable (repo secret on GitHub).")
     queries, next_query = pick_queries(data.get("next_query", 0))
     step(f"{len(items)} known listing(s), {len(queries)} searches, {len(PAGES)} pages")
+    failed = 0
     for n, q in enumerate(queries, 1):
-        step(f"Search {n}/{len(queries)}: {q}"); handle(q, search(q)); time.sleep(DELAY)
+        step(f"Search {n}/{len(queries)}: {q}")
+        results = search(q)
+        failed += results is None
+        handle(q, results)
+        time.sleep(DELAY)
     for n, url in enumerate(PAGES, 1):
         step(f"Page {n}/{len(PAGES)}: {url}"); handle(url, read_page(url)); time.sleep(DELAY)
 
@@ -546,6 +551,8 @@ def main():
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     counts = {s: sum(i.get("status") == s for i in items.values()) for s in ("ok", "unverified", "sold", "dead")}
     step(f"Done: {len(dreams)} dream boat(s), {len(new)} other new, {len(items)} total, {counts}")
+    if failed == len(queries):  # after saving, so that ads found on the pages are kept
+        sys.exit("Every Brave search failed: check the API key and its credit.")
 
 if __name__ == "__main__":
     main()
