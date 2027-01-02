@@ -32,7 +32,7 @@ MODEL = re.compile("|".join([
 ]), re.I)
 CONTEXT = re.compile(r"corsair|farrier|trimaran|multihull|dragonfly|quorning|astus|tricat", re.I)
 # Fighter jets, cars, Chris-Craft Corsair motorboats and Corsair computer parts share these names.
-NOISE = re.compile(r"\b(fiat|ferrari|fokker|bmw|raptor|lockheed|chris[\s\-]?craft|ddr\d?|monitor|keyboard|cables?|trampolines?|"
+NOISE = re.compile(r"\b(fiat|ferrari|fokker|bmw|raptor|lockheed|chris[\s\-]?craft|ddr\d?|monitor|keyboard|cables?|trampolines?|alimentation|power supply|psu|netzteil|"
                    r"\d+\s*(?:gb|hz|inch))\b", re.I)
 
 def model_of(text):
@@ -89,8 +89,11 @@ def is_single_ad(url):
     if re.search(r"/(?:make|type|class|model)-|/(?:b|prod|products?|review|sold-boat)/|/20\d\d/\d\d/", u.path) \
             or re.search(r"\b(?:make|model|keyword|websearch|view_records|boatclasscode)=", u.query):
         return False
-    # Ads carry an id or a year. Small dealers use a bare name instead: /corsair-f24-mk1/
-    return bool(re.search(r"\d{3}", u.path) or re.search(r"\bid=\d{2,}", u.query, re.I)
+    if re.search(r"/(?:ck|catalog|technical-specifications)/", u.path) \
+            or (u.netloc.endswith("leboncoin.fr") and not re.search(r"/(?:nautisme|bateaux?)/", u.path)):
+        return False
+    # Ads carry an id or a year, other than the model number: /corsair-880/ is a category. Small dealers use a bare name instead: /corsair-f24-mk1/
+    return bool(re.search(r"\d{3}", MODEL.sub("", u.path)) or re.search(r"\bid=\d{2,}", u.query, re.I)
                 or ("/" not in u.path.strip("/") and MODEL.search(u.path)))
 
 def fetch_rates(fallback):
@@ -122,7 +125,8 @@ def is_match(title, url, text):
     # The model must be in the title or the URL: search snippets often quote a sidebar or a
     # "similar boats" block, which made us list Hustler 30s and Westerlys as F24s.
     head = f"{title} {url}"
-    return bool(is_single_ad(url) and MODEL.search(head) and CONTEXT.search(text) and not NOISE.search(head))
+    return bool(is_single_ad(url) and MODEL.search(head) and CONTEXT.search(text) and not NOISE.search(head)
+                and not GONE_TEXT.search(title))
 
 # Brave Search API (get a key at https://brave.com/search/api/). One request per query.
 # 15 queries x 2 runs/day is about 930 requests/month: more may exceed the free credit. So EVERY_RUN queries
@@ -349,6 +353,67 @@ def search(q):
         print(f"    ! {e.__class__.__name__}")
         return None
 
+# --- Alerts -----------------------------------------------------------------
+# Light enough to tow with a B96 licence, and folding afloat. They get a high priority alert when the price fits.
+DREAM_MODELS = {"F24", "Tricat 25", "Dragonfly 800"}
+# The budget stays out of this public repo: whole numbers, in repo secrets on GitHub. No budget, no such alert.
+MAX_EU_EUR = int(os.environ.get("MAX_EU_EUR") or 0)
+MAX_IMPORT_GBP = int(os.environ.get("MAX_IMPORT_GBP") or 0)  # UK and other non-EU countries: VAT and duty come on top
+IMPORT = {"United Kingdom", "Switzerland", "Norway", "Turkey"}
+TOO_FAR = {"United States", "Canada", "Australia", "New Zealand"}
+CURRENCY_COUNTRY = {"GBP": "United Kingdom", "CHF": "Switzerland", "NOK": "Norway", "USD": "United States",
+                    "CAD": "Canada", "AUD": "Australia", "NZD": "New Zealand", "EUR": "EU", "SEK": "EU", "DKK": "EU"}
+
+def is_dream(it, rates):
+    """A boat to call about right away. Without a price it still counts, if we know it is in Europe."""
+    if not (MAX_EU_EUR and MAX_IMPORT_GBP):
+        return False
+    p = parse_price(it.get("price"), it.get("country", ""))
+    where = it.get("country") or (CURRENCY_COUNTRY.get(p[2], "") if p else "")
+    if it.get("model") not in DREAM_MODELS or not where or where in TOO_FAR:
+        return False
+    if not it.get("price_eur"):
+        return True
+    return it["price_eur"] <= (MAX_IMPORT_GBP / rates["GBP"] if where in IMPORT else MAX_EU_EUR)
+
+def ad_key(url):
+    """Same key for the several addresses a site gives one ad, thanks to the ad's number."""
+    u = urlparse(url)
+    ids = re.findall(r"\d{5,}", f"{u.path}?{u.query}")
+    return (".".join(u.netloc.split(".")[-2:]), ids[-1]) if ids else url
+
+def alert_line(i):
+    facts = [i.get("model", ""), i.get("mk", ""), i.get("country", ""), i["price"] or "price on request"]
+    if i["price"] and "€" not in i["price"] and "EUR" not in i["price"] and i.get("price_eur"):
+        facts.append(f"(about {i['price_eur']:,} EUR)")
+    if i["status"] == "unverified":
+        facts.append("(unverified)")
+    if i.get("model") == "Dragonfly 800" and not re.search(r"\bsw\b|swing", i["title"], re.I):
+        facts.append("(check it is a Swing Wing)")
+    return f"[{i['source']}] {i['title']}\n{' '.join(f for f in facts if f)}\n{i['url']}"
+
+def notify(title, ads, priority):
+    """Send one phone alert about these ads. True unless it failed."""
+    if not ads or not NTFY_TOPIC:
+        return True
+    lines, size = [], 0
+    for line in map(alert_line, ads):
+        size += len(line.encode()) + 2
+        if size > 3800:  # ntfy turns anything over 4096 bytes into an attachment
+            lines.append(f"... and {len(ads) - len(lines)} more on the dashboard")
+            break
+        lines.append(line)
+    headers = {"Title": title, "Priority": priority}
+    if len(ads) == 1:
+        headers["Click"] = ads[0]["url"]
+    try:
+        requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data="\n\n".join(lines).encode(), headers=headers,
+                      timeout=15).raise_for_status()
+        return True
+    except (requests.RequestException, ValueError) as e:
+        print(f"    ! alert not sent: {e.__class__.__name__}")  # not the message: it contains the topic
+        return False
+
 def main():
     # Show each line as it happens: output is buffered when it goes to a file or to GitHub Actions.
     sys.stdout.reconfigure(line_buffering=True)
@@ -447,10 +512,6 @@ def main():
         time.sleep(1)
 
     live = lambda i: i.get("status") in ("ok", "unverified")
-    new = [i for i in items.values() if live(i) and not i.get("notified")]
-    for i in new:
-        i["notified"] = True
-
     rates = fetch_rates(history["rates"])
     for i in items.values():
         i["price_eur"] = to_eur(i, rates)
@@ -459,21 +520,32 @@ def main():
     day = now[:10]
     days = [d for d in history["days"] if d["date"] != day] + daily_prices([i for i in items.values() if live(i) and fresh(i)], day)
 
+    # Dream boats are announced once each, even on a first read, and also when a price drop brings them in budget.
+    told = {ad_key(u) for u, i in items.items() if i.get("dream_notified")}
+    dreams = {}
+    for i in items.values():
+        if live(i) and fresh(i) and is_dream(i, rates) and ad_key(i["url"]) not in told:
+            dreams.setdefault(ad_key(i["url"]), i)
+    dreams = list(dreams.values())
+    if not (MAX_EU_EUR and MAX_IMPORT_GBP):
+        step("No dream boat alerts: MAX_EU_EUR and MAX_IMPORT_GBP are not set")
+    for i in dreams:
+        step(f"Dream boat: {i['model']} {i['price'] or 'no price'} {i.get('country', '')} {i['url']}")
+    if notify(f"{len(dreams)} boat(s) to call about", dreams, "high"):
+        for i in dreams:
+            i["dream_notified"] = i["notified"] = True
+    new = [i for i in items.values() if live(i) and not i.get("notified") and i not in dreams]
+    if notify(f"{len(new)} new trimaran listing(s)", new, "default"):
+        for i in new:
+            i["notified"] = True
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({"rates": rates, "days": days}, open(HISTORY, "w", encoding="utf-8"), indent=1)
     json.dump({"updated": now, "next_query": next_query, "seeded": sorted(seeded & {*EVERY_RUN, *ROTATING, *PAGES}),
                "items": sorted(items.values(), key=lambda i: i["first_seen"], reverse=True)},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     counts = {s: sum(i.get("status") == s for i in items.values()) for s in ("ok", "unverified", "sold", "dead")}
-    step(f"Done: {len(new)} new, {len(items)} total, {counts}")
-    if new and NTFY_TOPIC:
-        body = "\n".join(f"[{i['source']}] {i['title']} {i.get('model', '')} {i.get('mk', '')} {i.get('country', '')} {i['price']}"
-                         f"{' (unverified)' if i['status'] == 'unverified' else ''}\n{i['url']}" for i in new)
-        try:
-            requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=body.encode(),
-                          headers={"Title": f"{len(new)} new trimaran listing(s)"}, timeout=15)
-        except requests.RequestException:
-            pass
+    step(f"Done: {len(dreams)} dream boat(s), {len(new)} other new, {len(items)} total, {counts}")
 
 if __name__ == "__main__":
     main()
